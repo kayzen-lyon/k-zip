@@ -71,3 +71,7 @@ proptest = "1"
 criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
 # Uniquement pour fabriquer des archives RAR de test. K. Zip ne crée pas de RAR.
 rars = { version = "0.13", default-features = false, features = ["encryption", "cjk-names", "write"] }
+
+[[bench]]
+name = "archives"
+harness = false

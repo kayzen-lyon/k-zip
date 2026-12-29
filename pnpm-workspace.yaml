@@ -5,5 +5,5 @@ packages:
 
 # Outils de fabrication : versions corrigées, en attendant workbox-build.
 overrides:
-  "glob@^11": "^13.0.7"
+  "glob@^11": "^15.0.17"
   "minimatch@^10": "^11.0.8"

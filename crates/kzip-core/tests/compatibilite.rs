@@ -82,7 +82,11 @@ fn nos_archives_lues_par_7zip() {
         target.push(&out);
         let done = tool.args(["x", "-y", "-pmotdepasse"]).arg(&path).arg(target).output().unwrap();
         assert!(done.status.success(), "{name} : {}", String::from_utf8_lossy(&done.stderr));
-        assert_eq!(snapshot(&out.join("Dossier été")), snapshot(&input), "{name}");
+        let (found, expected) = (snapshot(&out.join("Dossier été")), snapshot(&input));
+        // Les noms d'abord, en clair : un accent décomposé se voit dans le message.
+        let names = |s: &std::collections::BTreeMap<String, _>| s.keys().map(|k| k.escape_unicode().to_string()).collect::<Vec<_>>();
+        assert_eq!(names(&found), names(&expected), "{name}");
+        assert!(found == expected, "{name} : contenu différent");
     }
 }
 
