@@ -3,5 +3,56 @@
   "date": "2026-12-29",
   "depot": "https://github.com/kayzen-lyon/k-zip",
   "certificatAndroid": "1A:C5:82:BA:06:D3:44:35:91:80:B1:5D:4A:13:3D:A4:38:39:A6:F2:60:26:1A:7B:D9:D5:4D:5A:AD:50:4E:C2",
-  "fichiers": {}
+  "fichiers": {
+    "cli-windows": {
+      "nom": "kzip-cli-0.1.0-windows-x64.exe",
+      "octets": 11540480,
+      "sha256": "f5506d0210de1348e6c747be2565d0a6547203d8593cbc524b85dd0b98f1544a"
+    },
+    "cli-linux": {
+      "nom": "kzip-cli-0.1.0-linux-x64.tar.gz",
+      "octets": 4748266,
+      "sha256": "63da9d6a656f0c837605b81211288507048374a514a7a17bf95fac1f3bb2cd9f"
+    },
+    "cli-macos": {
+      "nom": "kzip-cli-0.1.0-macos-arm64.tar.gz",
+      "octets": 4191553,
+      "sha256": "1dd01481ae27e10b4c45456d451d35a8b129fd340a9c60c08cc6a8a66ef301b9"
+    },
+    "windows": {
+      "nom": "KZip-0.1.0-windows-x64.exe",
+      "octets": 5828627,
+      "sha256": "b791bab965f6477f71ded506a5dde76a012088a6e1ac9ac41654b1b9c9df15c7"
+    },
+    "macos-arm": {
+      "nom": "KZip-0.1.0-macos-arm64.dmg",
+      "octets": 9261196,
+      "sha256": "f6050cfea796cf408575c3384983bd92adaa064aa11803155c024aa1ad09c5ff"
+    },
+    "macos-intel": {
+      "nom": "KZip-0.1.0-macos-x64.dmg",
+      "octets": 9786866,
+      "sha256": "5b81cef1ba538c00845db12439bae0bb34df9bad63cf21db8cb22a45571cbd58"
+    },
+    "linux-appimage": {
+      "nom": "KZip-0.1.0-linux-x64.AppImage",
+      "octets": 86452728,
+      "sha256": "9543460e4975a800cfe138b5b8985a2e49cfcf625aeac9205b690ae58d540c03"
+    },
+    "linux-deb": {
+      "nom": "KZip-0.1.0-linux-x64.deb",
+      "octets": 8711572,
+      "sha256": "7f84236664ee9573e4b1eb3c634631a9f8f13d7d9c642653a48c1a3797f6ebd7"
+    },
+    "linux-rpm": {
+      "nom": "KZip-0.1.0-linux-x64.rpm",
+      "octets": 8711960,
+      "sha256": "b58eb478da4906848bd9ba588d1f0a7bda5180cd0e214d2fba4cc11485abffbc"
+    },
+    "android": {
+      "nom": "KZip-0.1.0-android.apk",
+      "octets": 4201667,
+      "sha256": "46dfcc82e0780677fdae5de78b32e9839cf3cda2e3da5a9dba820ad75d74f196"
+    }
+  }
 }
