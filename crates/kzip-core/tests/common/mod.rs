@@ -7,6 +7,7 @@ use kzip_core::{Archive, Control, Guard, Limits, Source};
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
+use unicode_normalization::UnicodeNormalization;
 
 pub fn guard(limits: Limits, archive: &Archive) -> Guard {
     Guard::new(limits, Control::default(), archive.source().len())
@@ -52,6 +53,8 @@ pub fn snapshot(root: &Path) -> BTreeMap<String, Option<Vec<u8>>> {
         .map(|e| e.unwrap())
         .map(|e| {
             let name = e.path().strip_prefix(root).unwrap().to_string_lossy().replace('\\', "/");
+            // Sur Mac, d'autres outils décomposent les accents (« e » puis « ´ ») : même nom.
+            let name = name.nfc().collect::<String>();
             (name, e.file_type().is_file().then(|| fs::read(e.path()).unwrap()))
         })
         .collect()
