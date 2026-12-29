@@ -16,6 +16,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use tempfile::TempDir;
 use tokio::io::AsyncWriteExt;
+use tokio::sync::OwnedSemaphorePermit;
 
 const PASSWORD_HEADER: &str = "x-kzip-password";
 
@@ -98,6 +99,14 @@ async fn receive(app: &App, upload: &Upload, body: Body) -> Result<(TempDir, Pat
     Ok((folder, path))
 }
 
+/// Réserve une place avant de recevoir quoi que ce soit : le disque temporaire ne peut
+/// donc jamais porter plus de quelques envois à la fois.
+fn place(app: &App) -> Result<OwnedSemaphorePermit, ApiError> {
+    Arc::clone(&app.uploads)
+        .try_acquire_owned()
+        .map_err(|_| ApiError::new(StatusCode::TOO_MANY_REQUESTS, "busy", "trop d'archives en attente"))
+}
+
 fn password(headers: &HeaderMap) -> Option<String> {
     let value = headers.get(PASSWORD_HEADER)?;
     Some(String::from_utf8_lossy(value.as_bytes()).into_owned())
@@ -109,6 +118,7 @@ pub async fn inspect(
     headers: HeaderMap,
     body: Body,
 ) -> ApiResult<Inspection> {
+    let _place = place(&app)?;
     let (folder, path) = receive(&app, &upload, body).await?;
     let password = password(&headers);
     let _slot = app.slots.acquire().await.map_err(ApiError::internal)?;
@@ -135,13 +145,14 @@ pub async fn scan(
     headers: HeaderMap,
     body: Body,
 ) -> Result<(StatusCode, Json<Accepted>), ApiError> {
+    let place = place(&app)?;
     let (folder, path) = receive(&app, &upload, body).await?;
     let password = password(&headers);
     let id = crate::new_token().map_err(ApiError::internal)?;
-    let busy = || ApiError::new(StatusCode::TOO_MANY_REQUESTS, "busy", "trop d'analyses en attente");
-    let cancel = app.jobs.start(id.clone()).ok_or_else(busy)?;
+    let cancel = app.jobs.start(id.clone());
     let (shared, job) = (Arc::clone(&app), id.clone());
     tokio::spawn(async move {
+        let _place = place;
         let _slot = shared.slots.acquire().await;
         let worker = Arc::clone(&shared);
         let control = Control::new(cancel);
@@ -218,7 +229,7 @@ pub async fn extract(
     let destination = under_root(&root, &request.destination)?;
     let _slot = app.slots.acquire().await.map_err(ApiError::internal)?;
     let worker = Arc::clone(&app);
-    let mut report = blocking(move || {
+    let outcome = blocking(move || {
         let archive = Archive::open(Source::from_path(&source)?)?;
         let inspector = ScanBeforeWrite { scanners: &worker.config.scanners };
         let options = ExtractOptions {
@@ -231,8 +242,12 @@ pub async fn extract(
         };
         kzip_core::extract::extract(&archive, &options, Control::default())
     })
-    .await??;
+    .await?;
     // Le chemin complet de la machine ne regarde pas l'appelant.
+    let mut report = outcome.map_err(|error| {
+        let error = ApiError::from(error);
+        ApiError { message: error.message.replace(&*root.to_string_lossy(), ""), ..error }
+    })?;
     report.destination = report.destination.strip_prefix(&root).map(Path::to_path_buf).unwrap_or_default();
     Ok(Json(report))
 }

@@ -10,7 +10,7 @@ use std::path::Path;
 /// Contrôle chaque fichier pendant l'extraction, avant qu'il n'apparaisse.
 ///
 /// Une menace connue ou un programme déguisé n'est jamais écrit. Un antivirus muet ne
-/// bloque pas l'extraction : le rapport d'analyse le dit, l'utilisateur décide.
+/// bloque pas l'extraction : le rapport compte ces fichiers, l'utilisateur décide.
 pub struct ScanBeforeWrite<'a> {
     pub scanners: &'a [Box<dyn Scanner>],
 }
@@ -30,11 +30,14 @@ impl ContentInspector for ScanBeforeWrite<'_> {
         if let Some(finding) = disguised {
             return ContentVerdict::Reject(finding.detail.unwrap_or_default());
         }
+        let mut answered = false;
         for scanner in self.scanners.iter().filter(|s| data.len() as u64 <= s.max_bytes()) {
-            if let Outcome::Threat(name) = scanner.scan(&entry.path, &data) {
-                return ContentVerdict::Reject(name);
+            match scanner.scan(&entry.path, &data) {
+                Outcome::Threat(name) => return ContentVerdict::Reject(name),
+                Outcome::NothingFound => answered = true,
+                Outcome::Unavailable(_) => {}
             }
         }
-        ContentVerdict::Accept
+        if answered { ContentVerdict::Accept } else { ContentVerdict::Unchecked }
     }
 }

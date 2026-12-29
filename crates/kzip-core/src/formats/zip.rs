@@ -1,10 +1,10 @@
 use super::{Adapter, Flow, Quirk, ReadCtx, Sink};
 use crate::source::ReadSeek;
-use crate::{Entry, EntryKind, Error, Result, Source, time};
+use crate::{Codec, Entry, EntryKind, Error, LimitKind, Result, Source, time};
 use std::io::{Read, Seek, SeekFrom};
 use zip::read::{ZipFile, ZipReadOptions};
 use zip::result::ZipError;
-use zip::{ExtraField, ZipArchive};
+use zip::{CompressionMethod, ExtraField, ZipArchive};
 
 pub struct Zip;
 
@@ -106,16 +106,19 @@ impl Adapter for Zip {
             if entry.encrypted && ctx.password.is_none() && !entry.is_dir() {
                 return Err(Error::PasswordRequired);
             }
-            #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
-            if entry.is_file() && !entry.encrypted && is_zstd(&mut archive, index)? {
-                let raw = archive.by_index_raw(index).map_err(map_err)?;
-                let input = std::io::BufReader::new(raw);
-                let decoder = crate::zst::decoder(input, ctx.guard.limits().max_memory_bytes)?;
-                let mut checked = Checked { inner: decoder, hash: flate2::Crc::new(), expected: entry.crc32 };
-                if sink.entry(&entry, &mut ctx.guard.wrap(&mut checked))? == Flow::Stop {
-                    break;
+            // Dans un ZIP en clair, on décode soi-même ce que la bibliothèque lirait sans
+            // plafond de mémoire (XZ), ou ne sait pas lire dans un navigateur (Zstandard).
+            if entry.is_file() && !entry.encrypted {
+                let method = check_method(&mut archive, index, ctx)?;
+                if let Some(codec) = method {
+                    let raw = archive.by_index_raw(index).map_err(map_err)?;
+                    let inner = crate::codec::decoder(codec, Box::new(raw), ctx.guard.limits())?;
+                    let mut checked = Checked { inner, hash: flate2::Crc::new(), expected: entry.crc32 };
+                    if sink.entry(&entry, &mut ctx.guard.wrap(&mut checked))? == Flow::Stop {
+                        break;
+                    }
+                    continue;
                 }
-                continue;
             }
             let options = ZipReadOptions::new().password(ctx.password.map(str::as_bytes));
             let flow = match archive.by_index_with_options(index, options) {
@@ -152,21 +155,31 @@ impl Adapter for Zip {
     }
 }
 
-#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
-fn is_zstd(archive: &mut ZipArchive<Box<dyn ReadSeek>>, index: usize) -> Result<bool> {
-    let file = archive.by_index_raw(index).map_err(map_err)?;
-    Ok(matches!(file.compression(), zip::CompressionMethod::ZSTD))
+/// Codec à décoder nous-mêmes, s'il y en a un. Refuse un dictionnaire LZMA démesuré.
+fn check_method(archive: &mut ZipArchive<Box<dyn ReadSeek>>, index: usize, ctx: &ReadCtx) -> Result<Option<Codec>> {
+    let mut raw = archive.by_index_raw(index).map_err(map_err)?;
+    match raw.compression() {
+        CompressionMethod::XZ => Ok(Some(Codec::Xz)),
+        CompressionMethod::ZSTD if cfg!(all(target_arch = "wasm32", target_os = "unknown")) => Ok(Some(Codec::Zst)),
+        CompressionMethod::LZMA => {
+            // Version (2 octets), taille des réglages (2), réglages (1), dictionnaire (4).
+            let mut head = [0; 9];
+            raw.read_exact(&mut head)?;
+            let dictionary = u32::from_le_bytes([head[5], head[6], head[7], head[8]]);
+            let max = ctx.guard.limits().max_memory_bytes;
+            if u64::from(dictionary) > max { Err(ctx.guard.trip(LimitKind::Memory, max)) } else { Ok(None) }
+        }
+        _ => Ok(None),
+    }
 }
 
 /// Contrôle la somme à la fin de la lecture, comme le fait la bibliothèque ZIP.
-#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 struct Checked<R> {
     inner: R,
     hash: flate2::Crc,
     expected: Option<u32>,
 }
 
-#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 impl<R: Read> Read for Checked<R> {
     fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
         let n = self.inner.read(buf)?;

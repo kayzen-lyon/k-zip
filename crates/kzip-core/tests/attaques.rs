@@ -6,6 +6,7 @@ use common::*;
 use kzip_core::extract::{
     ContentInspector, ContentVerdict, ExtractOptions, Layout, Links, SkipReason, extract,
 };
+use kzip_core::edit::EditPlan;
 use kzip_core::inspect::{FindingCode, Severity, inspect};
 use kzip_core::{Archive, Control, Entry, Error, LimitKind, Limits, salvage};
 use std::fs;
@@ -296,4 +297,97 @@ fn contenu_altere_signale_sans_fichier_douteux() {
     let (dir, report) = contained("a.zip", data, Links::Block);
     assert_eq!(report.failures.len(), 1);
     assert_eq!(snapshot(&dir.path().join("cible")).keys().collect::<Vec<_>>(), ["bon.txt"]);
+}
+
+/// TAR « creux » : 1,5 Ko qui annoncent 8 Go de zéros, fabriqués par la bibliothèque.
+fn sparse_tar() -> Vec<u8> {
+    let mut data = raw_tar(&[("creux.bin", b'S', "", b"")]);
+    let octal = b"77777777777";
+    data[257..265].copy_from_slice(b"ustar  \0");
+    data[386..397].copy_from_slice(octal);
+    data[398..409].copy_from_slice(b"00000000000");
+    data[483..494].copy_from_slice(octal);
+    reseal(&mut data);
+    data
+}
+
+fn reseal(data: &mut [u8]) {
+    data[148..156].fill(b' ');
+    let sum: u32 = data[..512].iter().map(|b| u32::from(*b)).sum();
+    data[148..155].copy_from_slice(format!("{sum:06o}\0").as_bytes());
+}
+
+#[test]
+fn tar_creux_arrete() {
+    let limits = Limits { max_total_bytes: 1 << 20, ..Limits::default() };
+    let archive = open_bytes("a.tar", sparse_tar());
+    let error = archive.test(None, &guard(limits.clone(), &archive)).unwrap_err();
+    assert!(matches!(error, Error::Limit { .. }), "{error}");
+    let dir = tempfile::tempdir().unwrap();
+    let options = ExtractOptions { limits, ..ExtractOptions::to(dir.path().join("cible")) };
+    assert!(matches!(extract(&archive, &options, Control::default()), Err(Error::Limit { .. })));
+}
+
+#[test]
+fn nom_tar_demesure_refuse() {
+    let name = vec![b'a'; 8 << 20];
+    let archive = open_bytes("a.tar", raw_tar(&[("long", b'L', "", &name), ("x", b'0', "", b"x")]));
+    assert!(matches!(archive.list(None, &guard(Limits::default(), &archive)), Err(Error::Corrupt(_))));
+}
+
+#[test]
+fn gros_fichiers_tar_laisses_de_cote() {
+    // Le plafond des en-têtes ne doit pas gêner un gros fichier que l'on saute.
+    let big = noise(9 << 20, 3);
+    let archive = open_bytes("a.tar", raw_tar(&[("gros", b'0', "", &big), ("petit", b'0', "", b"ok")]));
+    assert_eq!(archive.list(None, &guard(Limits::default(), &archive)).unwrap().len(), 2);
+}
+
+fn ar_header(name: &str, size: &str) -> Vec<u8> {
+    format!("{name:<16}{:<12}{:<6}{:<6}{:<8}{size:<10}`\n", 0, 0, 0, "644").into_bytes()
+}
+
+#[test]
+fn ar_mensonger_refuse() {
+    for (name, size) in [("/99999999", "0"), ("//", "9999999999"), ("#1/9999999999", "4")] {
+        let data = [b"!<arch>\n".to_vec(), ar_header(name, size), b"abcd".to_vec()].concat();
+        let archive = open_bytes("a.ar", data);
+        let error = archive.list(None, &guard(Limits::default(), &archive)).unwrap_err();
+        assert!(matches!(error, Error::Corrupt(_)), "{name} : {error}");
+    }
+}
+
+/// LHA de niveau 0 dont la méthode est inconnue.
+#[test]
+fn lha_inconnu_jamais_vide() {
+    let name = b"outil.exe";
+    let mut header = vec![0, 0];
+    header.extend(b"-lh2-");
+    header.extend(4_u32.to_le_bytes());
+    header.extend(4_u32.to_le_bytes());
+    header.extend([0, 0, 0x21, 0x5A, 0x20, 0, name.len() as u8]);
+    header.extend(name);
+    header.extend([0, 0]);
+    header[0] = (header.len() - 2) as u8;
+    header[1] = header[2..].iter().fold(0, |s: u8, b| s.wrapping_add(*b));
+    header.extend(b"MZ\0\0\0");
+    let archive = open_bytes("a.lzh", header);
+    let report = archive.test(None, &guard(Limits::default(), &archive)).unwrap();
+    assert_eq!((report.files, report.failures.len()), (0, 1));
+    assert_eq!(report.failures[0].code, "unsupported_feature");
+}
+
+#[test]
+fn modifier_ne_perd_rien_en_silence() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("a.tar");
+    let data = raw_tar(&[("a.txt", b'0', "", b"contenu"), ("b.txt", b'1', "a.txt", b"")]);
+    fs::write(&path, &data).unwrap();
+    let write = kzip_core::create::WriteOptions::default();
+    let edit = |plan: &EditPlan| kzip_core::edit::edit(&path, &write, plan, &Limits::default(), &Control::default());
+    let plan = EditPlan { rename: vec![("a.txt".into(), "c.txt".into())], ..EditPlan::default() };
+    assert!(matches!(edit(&plan), Err(Error::WouldLose { count: 1, .. })));
+    assert_eq!(fs::read(&path).unwrap(), data, "l'archive ne doit pas avoir changé");
+    let done = edit(&EditPlan { accept_losses: true, ..plan }).unwrap();
+    assert_eq!(done.skipped, ["b.txt"]);
 }

@@ -55,6 +55,13 @@ impl Ui {
         })
     }
 
+    /// Remarque qui ne doit pas se mêler au résultat.
+    pub fn note(self, text: &str) {
+        if !self.quiet {
+            eprintln!("Note : {text}");
+        }
+    }
+
     pub fn clear_line(self) {
         if !self.quiet && !self.json && std::io::stderr().is_terminal() {
             eprint!("\r\x1b[2K");

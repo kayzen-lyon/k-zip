@@ -1,0 +1,68 @@
+<!--page {"title": "Sécurité : ce que K. Zip contrôle avant d'extraire", "description": "Chemins piégés, bombes de décompression, doubles extensions, antivirus : la liste des contrôles de K. Zip, ses plafonds et ses limites assumées.", "path": "/securite"}-->
+<main id="contenu" class="article wide">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li><span aria-current="page">Sécurité</span></li></ol></nav>
+    <h1>Ce que K. Zip contrôle, <span class="accent">et ce qu'il ne garantit pas</span></h1>
+    <p class="lead">Une archive est un fichier écrit par quelqu'un d'autre. K. Zip la traite comme telle : il vérifie avant d'écrire, il s'arrête aux plafonds, et il vous dit ce qu'il a vu.</p>
+
+    <h2 id="controles">Les contrôles, avant toute écriture</h2>
+    <div class="legal-table"><table>
+      <thead><tr><th scope="col">Piège</th><th scope="col">Ce que fait K. Zip</th></tr></thead>
+      <tbody>
+        <tr><td>Chemin qui remonte hors du dossier (« Zip Slip »)</td><td>Le fichier est refusé et signalé</td></tr>
+        <tr><td>Chemin absolu, nom réservé par Windows</td><td>Le nom est nettoyé ou refusé</td></tr>
+        <tr><td>Lien symbolique ou physique qui sort du dossier</td><td>Jamais créé ; les autres liens ne le sont que si vous le demandez</td></tr>
+        <tr><td>Bombe de décompression</td><td>Arrêt dès que les octets réellement produits dépassent un plafond</td></tr>
+        <tr><td>Entrées ZIP qui se chevauchent, en-têtes contradictoires</td><td>Signalées à l'inspection</td></tr>
+        <tr><td>Double extension (« facture.pdf.exe »), sens de lecture inversé</td><td>Signalés comme danger</td></tr>
+        <tr><td>Contenu différent de l'extension, macros Office, programmes</td><td>Signalés avec le nom du fichier</td></tr>
+        <tr><td>Fichier du même nom déjà présent</td><td>Les deux sont gardés, sauf si vous choisissez autrement</td></tr>
+        <tr><td>Archive dans l'archive</td><td>Analysée jusqu'à trois niveaux, puis signalée</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="plafonds">Les plafonds</h2>
+    <p>Vous pouvez les régler dans l'application et en ligne de commande. Le réglage serré convient aux archives d'origine inconnue ; le service local l'applique d'office.</p>
+    <div class="legal-table"><table>
+      <thead><tr><th scope="col">Plafond</th><th scope="col">Normal</th><th scope="col">Serré</th></tr></thead>
+      <tbody>
+        <tr><td>Total décompressé</td><td>200 Go</td><td>2 Go</td></tr>
+        <tr><td>Un seul fichier</td><td>100 Go</td><td>1 Go</td></tr>
+        <tr><td>Nombre d'entrées</td><td>1 000 000</td><td>50 000</td></tr>
+        <tr><td>Rapport de compression</td><td>300 fois</td><td>150 fois</td></tr>
+        <tr><td>Durée</td><td>Libre</td><td>2 minutes</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="antivirus">L'antivirus</h2>
+    <p>K. Zip ne contient pas d'antivirus. Il consulte celui de votre ordinateur, sans rien envoyer lui-même.</p>
+    <ul>
+      <li><strong>Windows</strong> : l'interface AMSI de Microsoft, à laquelle répondent Microsoft Defender et les antivirus compatibles, dont Kayzen Security.</li>
+      <li><strong>Linux et macOS</strong> : ClamAV, si son service <code>clamd</code> est lancé sur la machine.</li>
+      <li><strong>Android et navigateur</strong> : ces systèmes ne donnent pas accès à l'antivirus. K. Zip ne contrôle alors que la structure, les noms et le contenu, et l'indique.</li>
+    </ul>
+
+    <h2 id="resultats">Les six résultats possibles</h2>
+    <div class="legal-card"><dl>
+      <dt>Sain</dt><dd>Aucun contrôle n'a relevé de problème. Ce n'est pas une garantie.</dd>
+      <dt>Suspect</dt><dd>Des signes inhabituels, détaillés un par un.</dd>
+      <dt>Malveillant</dt><dd>L'antivirus a reconnu une menace.</dd>
+      <dt>Chiffré, non analysable</dt><dd>Le contenu ne peut pas être lu sans mot de passe.</dd>
+      <dt>Analyse indisponible</dt><dd>Aucun antivirus n'a répondu.</dd>
+      <dt>Erreur d'analyse</dt><dd>Le contrôle n'a pas pu aller au bout. K. Zip ne conclut pas.</dd>
+    </dl></div>
+
+    <h2 id="chiffrement">Le chiffrement</h2>
+    <p>K. Zip crée des archives ZIP et 7z chiffrées en AES-256, avec des bibliothèques publiques et sans algorithme maison. Avec 7z, les noms des fichiers peuvent aussi être masqués ; avec ZIP, ils restent lisibles. L'ancien chiffrement ZipCrypto, trop faible, est lu mais jamais proposé à la création.</p>
+
+    <h2 id="limites">Ce que nous ne promettons pas</h2>
+    <ul>
+      <li>Aucun audit externe n'a encore été réalisé. Le code est public pour que chacun puisse le relire.</li>
+      <li>Une menace inconnue de votre antivirus peut passer inaperçue.</li>
+      <li>L'installateur Windows et l'application macOS ne sont pas signés par un certificat reconnu de ces systèmes.</li>
+    </ul>
+
+    <h2 id="signaler">Signaler une faille</h2>
+    <p>Écrivez à <a href="mailto:contact@kayzen-lyon.fr?subject=Faille%20K.%20Zip">contact@kayzen-lyon.fr</a> avec les étapes pour la reproduire, ou utilisez <a href="{{depot}}/security/advisories/new">le signalement privé sur GitHub</a>. Merci de ne pas publier les détails avant qu'une correction soit disponible.</p>
+  </div>
+</main>

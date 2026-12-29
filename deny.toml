@@ -1,0 +1,33 @@
+# Garde-fou des dépendances : cargo deny check
+[graph]
+all-features = false
+
+[advisories]
+# Bibliothèques sans mainteneur, sans faille connue, imposées par d'autres. À revoir à chaque version.
+ignore = [
+  { id = "RUSTSEC-2026-0543", reason = "chrono : exigé par delharc et hadris-iso" },
+  { id = "RUSTSEC-2026-0370", reason = "zvariant : exigé par Tauri sous Linux, fusionné dans zbus 6" },
+  { id = "RUSTSEC-2026-0371", reason = "zbus_names : idem" },
+  { id = "RUSTSEC-2026-0372", reason = "zvariant_derive : idem" },
+]
+
+[licenses]
+allow = [
+  "MIT", "MIT-0", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Zlib",
+  "0BSD", "CC0-1.0", "Unicode-3.0", "Unlicense", "BSL-1.0", "bzip2-1.0.6",
+  # Bibliothèques de Tauri, utilisées sans modification.
+  "MPL-2.0",
+]
+
+[bans]
+multiple-versions = "allow"
+wildcards = "allow"
+deny = [
+  { crate = "unrar", reason = "licence UnRAR : interdit de recréer l'algorithme RAR" },
+  { crate = "unrar_sys", reason = "licence UnRAR" },
+  { crate = "openssl-sys", reason = "K. Zip n'a pas de réseau" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

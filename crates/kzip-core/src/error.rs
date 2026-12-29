@@ -38,6 +38,8 @@ pub enum Error {
     Cancelled,
     #[error("ce fichier existe déjà : {0}")]
     AlreadyExists(String),
+    #[error("{count} élément(s) seraient perdus, dont « {first} » : l'archive n'a pas été modifiée")]
+    WouldLose { count: usize, first: String },
     #[error("demande invalide : {0}")]
     Invalid(String),
 }
@@ -56,6 +58,7 @@ impl Error {
             Self::UnsafePath(_) => "unsafe_path",
             Self::Cancelled => "cancelled",
             Self::AlreadyExists(_) => "already_exists",
+            Self::WouldLose { .. } => "would_lose",
             Self::Invalid(_) => "invalid",
         }
     }

@@ -118,7 +118,7 @@ fn quirk_finding(quirk: Quirk) -> Finding {
     match quirk {
         Quirk::OverlappingEntries => Finding::new(FindingCode::OverlappingEntries, Severity::Danger),
         Quirk::InconsistentHeaders => Finding::new(FindingCode::InconsistentHeaders, Severity::Warning),
-        Quirk::HiddenDuplicates => Finding::new(FindingCode::HiddenDuplicates, Severity::Warning),
+        Quirk::HiddenDuplicates => Finding::new(FindingCode::HiddenDuplicates, Severity::Danger),
         Quirk::PrefixData => Finding::new(FindingCode::PrefixData, Severity::Info),
     }
 }

@@ -113,3 +113,25 @@ fn antivirus_de_windows() {
         }
     }
 }
+
+/// Une archive imbriquée illisible, ou trop profonde, interdit de conclure « sain ».
+#[test]
+fn incomplet_n_est_jamais_sain() {
+    let inner = zip(&[("a.txt", b"rien")], None);
+    let broken = zip(&[("casse.zip", &inner[..inner.len() - 30])], None);
+    assert_ne!(run(broken, fake(), None).verdict, Verdict::Clean);
+    let deep = (0..6).fold(inner, |data, _| zip(&[("poupee.zip", &data)], None));
+    assert_ne!(run(deep, fake(), None).verdict, Verdict::Clean);
+}
+
+#[test]
+fn ecrit_sans_controle_est_compte() {
+    let archive = Archive::open(Source::from_bytes("a.zip", zip(&[("a.txt", b"rien")], None))).unwrap();
+    let dir = tempfile::tempdir().unwrap();
+    let count = |scanners: Vec<Box<dyn Scanner>>, name: &str| {
+        let inspector = ScanBeforeWrite { scanners: &scanners };
+        let options = ExtractOptions { inspector: Some(&inspector), ..ExtractOptions::to(dir.path().join(name)) };
+        extract(&archive, &options, Control::default()).unwrap().not_scanned
+    };
+    assert_eq!((count(fake(), "un"), count(vec![Box::new(Mute)], "deux")), (0, 1));
+}

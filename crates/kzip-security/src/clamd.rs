@@ -27,6 +27,8 @@ impl<T: Read + Write> Stream for T {}
 
 impl Clamd {
     /// Cherche un service aux adresses habituelles, sur cette machine seulement.
+    ///
+    /// Jamais dans `/tmp` : n'importe quel utilisateur pourrait y poser un faux service.
     pub fn detect() -> Option<Self> {
         #[cfg(unix)]
         let sockets = [
@@ -34,7 +36,6 @@ impl Clamd {
             "/var/run/clamav/clamd.ctl",
             "/run/clamd.scan/clamd.sock",
             "/opt/homebrew/var/run/clamav/clamd.sock",
-            "/tmp/clamd.socket",
         ]
         .map(|path| Address::Socket(path.into()));
         #[cfg(not(unix))]

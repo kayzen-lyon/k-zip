@@ -145,6 +145,9 @@ pub enum Command {
         /// Renommage, sous la forme « ancien=nouveau »
         #[arg(long, value_parser = parse_rename)]
         rename: Vec<(String, String)>,
+        /// Accepte de perdre les liens physiques et les entrées piégées
+        #[arg(long)]
+        accept_losses: bool,
         #[command(flatten)]
         shape: Shape,
         #[command(flatten)]

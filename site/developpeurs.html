@@ -1,0 +1,38 @@
+<!--page {"title": "Développeurs : moteur d'archives Rust, CLI et API", "description": "Intégrez K. Zip à vos logiciels : bibliothèque Rust, ligne de commande avec sortie JSON, service HTTP local et client TypeScript. Licence MIT.", "path": "/developpeurs"}-->
+<main id="contenu" class="article wide">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li><span aria-current="page">Développeurs</span></li></ol></nav>
+    <h1>Un moteur d'archives <span class="accent">à brancher chez vous</span></h1>
+    <p class="lead">Le moteur, la ligne de commande, le service local et les interfaces sont dans un seul dépôt, sous licence MIT. Utilisez-les dans un projet commercial sans rien demander.</p>
+    <div class="page-ctas"><a class="btn btn-navy" href="{{depot}}">Voir le code sur GitHub</a><a class="btn btn-outline" href="{{depot}}/tree/main/docs">Lire la documentation</a></div>
+
+    <h2 id="commande">Ligne de commande</h2>
+    <p>Chaque commande accepte <code>--json</code>. Le code de sortie dit l'essentiel : 0 réussi, 1 erreur, 2 mauvais usage, 3 archive suspecte ou malveillante, 4 contenu non analysable.</p>
+    <pre class="code-bloc"><code>kzip create devis.7z dossier/ --password
+kzip extract recu.zip -o sortie/ --strict
+kzip scan piece-jointe.zip --json
+kzip convert ancien.rar nouveau.zip
+kzip repair abime.zip recupere.zip</code></pre>
+
+    <h2 id="service">Service local</h2>
+    <p>Pour un logiciel de messagerie, une GED ou un outil interne. Il n'écoute que sur votre machine, exige un jeton et n'écrit que dans le dossier que vous lui confiez.</p>
+    <pre class="code-bloc"><code>kzip serve --root ./depot
+
+POST /api/v1/archive/inspect
+POST /api/v1/archive/extract
+POST /api/v1/security/scan
+GET  /api/v1/security/jobs/{id}
+GET  /api/v1/archive/formats</code></pre>
+
+    <h2 id="rust">Bibliothèque Rust</h2>
+    <p>Les plafonds et l'annulation font partie de l'appel : impossible de les oublier.</p>
+    <!--exemple rust-->
+
+    <h2 id="typescript">Client TypeScript</h2>
+    <p>Un client typé pour le service local, sans dépendance.</p>
+    <!--exemple typescript-->
+
+    <h2 id="contribuer">Contribuer</h2>
+    <p>Une archive que K. Zip lit mal, un format à ajouter, une traduction à corriger : <a href="{{depot}}/issues">ouvrez un ticket</a>. Pour une faille, passez par <a href="/securite#signaler">le signalement privé</a>.</p>
+  </div>
+</main>

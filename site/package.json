@@ -1,0 +1,19 @@
+{
+  "name": "@kzip/site",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build && node outils/assembler.ts",
+    "deploy:cloudflare": "npx --yes wrangler@4.176.2 deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/outfit": "^5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "@kzip/moteur": "workspace:*"
+  },
+  "devDependencies": { "@types/node": "^26.6.4", "typescript": "^7.0.2", "vite": "^8.4.6" }
+}

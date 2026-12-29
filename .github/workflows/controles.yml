@@ -1,0 +1,35 @@
+name: Contrôles
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+concurrency: { group: "controles-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  moteur:
+    strategy:
+      fail-fast: false
+      matrix: { os: [ubuntu-24.04, windows-2025, macos-15] }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal --component clippy && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --locked
+      - run: cargo clippy --locked --all-targets -- -D warnings
+  licences:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - uses: taiki-e/install-action@v2
+        with: { tool: cargo-deny }
+      - run: cargo deny check
+  interface:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/web
+      - run: pnpm typecheck && pnpm -r test
+      - run: pnpm --filter app build:web
+      - run: pnpm --filter app exec playwright install --with-deps chromium
+      - run: pnpm --filter app e2e

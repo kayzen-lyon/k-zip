@@ -83,5 +83,6 @@ pub fn join(first: &Path, destination: &Path, control: &Control) -> Result<u64> 
         done += n;
     }
     crate::inputs::persist(temp, destination, false)?;
+    crate::motw::copy(first, destination);
     Ok(done)
 }

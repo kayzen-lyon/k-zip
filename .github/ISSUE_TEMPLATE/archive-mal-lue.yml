@@ -1,0 +1,13 @@
+name: Archive mal lue
+description: Une archive que K. Zip n'ouvre pas ou lit mal
+body:
+  - type: input
+    id: version
+    attributes: { label: Version de K. Zip et système }
+    validations: { required: true }
+  - type: textarea
+    id: faits
+    attributes: { label: Ce qui se passe, description: "Collez la sortie de : kzip list archive --json" }
+    validations: { required: true }
+  - type: markdown
+    attributes: { value: "Ne joignez pas de fichier confidentiel. Pour une faille, utilisez le signalement privé (onglet Security)." }

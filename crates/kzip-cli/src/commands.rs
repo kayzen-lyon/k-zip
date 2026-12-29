@@ -194,13 +194,16 @@ pub fn run(cli: Cli) -> Result<Status> {
             let source = open(&archive)?;
             let report = edit::convert(&source, secret.as_deref(), &output, &write, &Limits::default(), &ui.control())?;
             ui.clear_line();
+            if secret.is_some() && !keep_password {
+                ui.note("la nouvelle archive n'est pas protégée ; ajoutez --keep-password pour garder le mot de passe");
+            }
             ui.show(&report, |r| println!("{} fichiers convertis ({})", r.files, size(r.output_bytes)))?;
             Ok(if report.skipped.is_empty() { Status::Done } else { Status::Partial })
         }
-        Command::Edit { archive, add, into, remove, rename, shape, password } => {
+        Command::Edit { archive, add, into, remove, rename, accept_losses, shape, password } => {
             let secret = secret::read(&password, false)?;
             let write = write_options(&archive, &shape, secret)?;
-            let plan = EditPlan { remove, rename, add, add_into: into };
+            let plan = EditPlan { remove, rename, add, add_into: into, accept_losses };
             let report = edit::edit(&archive, &write, &plan, &Limits::default(), &ui.control())?;
             ui.clear_line();
             ui.show(&report, |r| {
@@ -224,6 +227,7 @@ pub fn run(cli: Cli) -> Result<Status> {
                 println!("{} fichiers intacts récupérés, {} perdus", r.recovered.len(), r.lost.len());
                 r.lost.iter().for_each(|l| println!("  perdu : {}", safe(l)));
             })?;
+            kzip_core::motw::copy(&archive, &output);
             Ok(if report.lost.is_empty() { Status::Done } else { Status::Partial })
         }
         Command::Split { file, size } => {

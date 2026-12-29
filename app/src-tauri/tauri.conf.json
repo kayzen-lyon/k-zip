@@ -1,0 +1,62 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "K. Zip",
+  "version": "../../package.json",
+  "identifier": "com.kayzen-lyon.kzip",
+  "build": {
+    "beforeDevCommand": "pnpm dev --mode bureau",
+    "beforeBuildCommand": "pnpm build:desktop",
+    "devUrl": "http://localhost:5317",
+    "frontendDist": "../dist-bureau"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "K. Zip",
+        "width": 1180,
+        "height": 780,
+        "minWidth": 380,
+        "minHeight": 560
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'; form-action 'none'",
+      "freezePrototype": true
+    }
+  },
+  "bundle": {
+    "active": true,
+    "category": "Utility",
+    "publisher": "KAYZEN",
+    "homepage": "https://zip.kayzen-lyon.com",
+    "copyright": "© 2026 KAYZEN. Licence MIT.",
+    "license": "MIT",
+    "licenseFile": "../../LICENSE",
+    "shortDescription": "Archives : compresser, extraire et analyser",
+    "longDescription": "K. Zip compresse, extrait et analyse vos archives sur votre ordinateur. Gratuit, open source, sans publicité ni mesure d'usage.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "targets": ["nsis", "app", "dmg", "deb", "rpm", "appimage"],
+    "fileAssociations": [
+      { "ext": ["zip"], "name": "Archive ZIP", "role": "Editor", "mimeType": "application/zip" },
+      { "ext": ["7z"], "name": "Archive 7z", "role": "Editor", "mimeType": "application/x-7z-compressed" },
+      { "ext": ["rar"], "name": "Archive RAR", "role": "Viewer", "mimeType": "application/vnd.rar" },
+      { "ext": ["tar"], "name": "Archive TAR", "role": "Editor", "mimeType": "application/x-tar" },
+      { "ext": ["gz", "tgz"], "name": "Archive GZ", "role": "Editor", "mimeType": "application/gzip" },
+      { "ext": ["bz2", "tbz2"], "name": "Archive BZ2", "role": "Editor", "mimeType": "application/x-bzip2" },
+      { "ext": ["xz", "txz"], "name": "Archive XZ", "role": "Editor", "mimeType": "application/x-xz" },
+      { "ext": ["zst", "tzst"], "name": "Archive ZST", "role": "Editor", "mimeType": "application/zstd" }
+    ],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["French", "English"],
+        "displayLanguageSelector": false,
+        "installerIcon": "icons/icon.ico",
+        "installerHooks": "windows/menu.nsh"
+      }
+    },
+    "linux": { "deb": { "section": "utils" } }
+  }
+}

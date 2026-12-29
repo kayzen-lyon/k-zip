@@ -1,0 +1,47 @@
+name: Publication
+# Une étiquette v1.2.3 fabrique les programmes et prépare une publication en brouillon.
+on:
+  push: { tags: ["v*"] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  bureau:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, cible: x86_64-unknown-linux-gnu, paquets: "deb,rpm,appimage", nom: linux }
+          - { os: macos-15, cible: aarch64-apple-darwin, paquets: dmg, nom: macos-arm }
+          - { os: macos-15, cible: x86_64-apple-darwin, paquets: dmg, nom: macos-intel }
+          - { os: windows-2025, cible: x86_64-pc-windows-msvc, paquets: nsis, nom: windows }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf rpm
+      - run: rustup toolchain install stable --profile minimal && rustup default stable && rustup target add ${{ matrix.cible }}
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with: { node-version: 26, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter app tauri build --target ${{ matrix.cible }} --bundles ${{ matrix.paquets }}
+      - run: cargo build --release --locked -p kzip-cli --target ${{ matrix.cible }}
+      - shell: bash
+        run: |
+          mkdir sortie; v=$(node -p "require('./package.json').version"); b=target/${{ matrix.cible }}/release
+          case ${{ matrix.nom }} in
+            linux) cp $b/bundle/appimage/*.AppImage "sortie/KZip-$v-linux-x64.AppImage"; cp $b/bundle/deb/*.deb "sortie/KZip-$v-linux-x64.deb"; cp $b/bundle/rpm/*.rpm "sortie/KZip-$v-linux-x64.rpm"; tar -czf "sortie/kzip-cli-$v-linux-x64.tar.gz" -C $b kzip;;
+            macos-arm) cp $b/bundle/dmg/*.dmg "sortie/KZip-$v-macos-arm64.dmg"; tar -czf "sortie/kzip-cli-$v-macos-arm64.tar.gz" -C $b kzip;;
+            macos-intel) cp $b/bundle/dmg/*.dmg "sortie/KZip-$v-macos-x64.dmg";;
+            windows) cp $b/bundle/nsis/*.exe "sortie/KZip-$v-windows-x64.exe"; cp $b/kzip.exe "sortie/kzip-cli-$v-windows-x64.exe";;
+          esac
+      - uses: actions/upload-artifact@v7
+        with: { name: "${{ matrix.nom }}", path: sortie/*, if-no-files-found: error }
+  ios:
+    # Vérifie que le projet se compile. Sans compte Apple, rien n'est signé ni distribué.
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/web
+      - run: pnpm --filter app build:mobile && pnpm --filter app exec cap sync ios
+      - run: xcodebuild -project app/ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build | tail -30

@@ -78,24 +78,35 @@ fn recover(
     let mut reader = source.open()?;
     reader.seek(SeekFrom::Start(offset))?;
     let (path, content) = {
-        let Ok(Some(file)) = read_zipfile_from_stream(&mut reader) else { return Ok(None) };
+        let Ok(Some(file)) = read_zipfile_from_stream(&mut reader) else {
+            report.lost.push(format!("fichier illisible, à l'octet {offset}"));
+            return Ok(None);
+        };
         let raw = file.name().map(std::borrow::Cow::into_owned).unwrap_or_default();
         let clean = paths::clean(&raw, false);
         if file.is_dir() || clean.blocked().is_some() {
             return Ok(None);
         }
         let mut content = Vec::new();
-        let read = guard.wrap(file).take(MAX_FILE).read_to_end(&mut content);
+        let read = guard.wrap(file).take(MAX_FILE + 1).read_to_end(&mut content);
         (clean.display(), read.map(|_| content))
     };
     match content {
+        // Coupé au plafond, donc jamais vérifié : surtout ne pas le dire intact.
+        Ok(content) if content.len() as u64 > MAX_FILE => {
+            report.lost.push(format!("{path} (plus de 1 Go)"));
+            Ok(None)
+        }
         Ok(content) if names.insert(path.clone()) => {
             let meta = Meta { path: path.clone(), size: Some(content.len() as u64), ..Meta::default() };
             out.file(&meta, &mut content.as_slice())?;
             report.recovered.push(path);
             Ok(Some(reader.stream_position()?))
         }
-        Ok(_) => Ok(None),
+        Ok(_) => {
+            report.lost.push(format!("{path} (doublon)"));
+            Ok(None)
+        }
         Err(error) => {
             let error = guard.explain(error.into());
             if error.is_fatal() {

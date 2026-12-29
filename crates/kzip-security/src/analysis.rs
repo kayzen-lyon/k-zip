@@ -40,6 +40,8 @@ struct State<'a> {
     not_scanned: u64,
     encrypted: bool,
     unavailable: bool,
+    /// Une partie de l'archive n'a pas pu être ouverte : « sain » est exclu.
+    incomplete: bool,
 }
 
 /// Analyse complète : structure, contenu, archives imbriquées, antivirus.
@@ -57,6 +59,7 @@ pub fn analyze(archive: &Archive, options: &Options, control: &Control) -> Repor
         not_scanned: 0,
         encrypted: false,
         unavailable: options.scanners.is_empty(),
+        incomplete: false,
     };
     let outcome = state.open(archive, "", 0);
     state.conclude(outcome)
@@ -101,6 +104,7 @@ impl State<'_> {
     fn nested(&mut self, path: &str, data: Vec<u8>, depth: u32) -> Result<()> {
         if depth >= self.options.limits.max_nesting {
             self.findings.push(Finding::at(FindingCode::NestedTooDeep, Severity::Warning, path));
+            self.incomplete = true;
             return Ok(());
         }
         let name = path.rsplit('/').next().unwrap_or(path).to_owned();
@@ -120,6 +124,7 @@ impl State<'_> {
             Err(error) => {
                 let finding = Finding::at(FindingCode::Unreadable, Severity::Info, path);
                 self.findings.push(finding.with(error.to_string()));
+                self.incomplete = true;
                 Ok(())
             }
         }
@@ -163,7 +168,7 @@ impl State<'_> {
             Verdict::Error
         } else if self.encrypted {
             Verdict::Encrypted
-        } else if self.unavailable || self.not_scanned > 0 {
+        } else if self.unavailable || self.incomplete || self.not_scanned > 0 {
             Verdict::Unavailable
         } else {
             Verdict::Clean

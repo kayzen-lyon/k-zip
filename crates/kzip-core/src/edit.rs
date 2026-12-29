@@ -6,7 +6,7 @@
 use crate::create::{self, ArchiveWriter, Meta, WriteOptions};
 use crate::formats::{Flow, Sink};
 use crate::inputs::{self, InputKind};
-use crate::{Archive, Control, Entry, EntryKind, Error, Guard, Limits, Phase, Progress, Result, Source, paths};
+use crate::{Archive, Control, Entry, EntryKind, Error, Guard, Limits, Phase, Progress, Result, Source, motw, paths};
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::io::{self, Read};
@@ -21,6 +21,8 @@ pub struct EditPlan {
     pub add: Vec<PathBuf>,
     /// Dossier de l'archive qui reçoit les ajouts.
     pub add_into: String,
+    /// Accepte de perdre ce qui ne peut pas être réécrit : liens physiques, chemins piégés…
+    pub accept_losses: bool,
 }
 
 #[derive(Debug, Clone, Default, Serialize)]
@@ -66,6 +68,10 @@ impl Sink for Rewrite<'_> {
     fn entry(&mut self, entry: &Entry, data: &mut dyn Read) -> Result<Flow> {
         // Une archive réécrite ne doit pas transporter les pièges de l'ancienne.
         let clean = paths::clean(&entry.path, false);
+        if self.plan.removes(&entry.path) {
+            self.report.removed += 1;
+            return Ok(Flow::Continue);
+        }
         if clean.blocked().is_some() {
             self.report.skipped.push(entry.path.clone());
             return Ok(Flow::Continue);
@@ -86,7 +92,7 @@ impl Sink for Rewrite<'_> {
             EntryKind::File => {
                 self.out.file(&meta, data)?;
                 self.report.files += 1;
-                self.done += entry.size.unwrap_or(0);
+                self.done = self.done.saturating_add(entry.size.unwrap_or(0));
                 self.control.report(&Progress {
                     phase: Phase::Compressing,
                     current: path,
@@ -125,7 +131,7 @@ fn rewrite(
         out,
         plan,
         control: control.clone(),
-        total: entries.iter().filter_map(|e| e.size).sum(),
+        total: entries.iter().filter_map(|e| e.size).fold(0, u64::saturating_add),
         done: 0,
         report: RewriteReport::default(),
     };
@@ -161,6 +167,15 @@ fn add_files(out: &mut dyn ArchiveWriter, plan: &EditPlan, control: &Control) ->
     Ok(added)
 }
 
+/// Une archive dont même les noms étaient cachés ne doit pas les montrer après coup.
+fn keep_names_hidden(archive: &Archive, options: &WriteOptions, limits: &Limits, control: &Control) -> WriteOptions {
+    let guard = Guard::new(limits.clone(), control.clone(), archive.source().len());
+    let hidden = options.password.is_some()
+        && archive.can_encrypt_names()
+        && matches!(archive.list(None, &guard), Err(Error::PasswordRequired | Error::BadPassword));
+    WriteOptions { encrypt_names: options.encrypt_names || hidden, ..options.clone() }
+}
+
 /// Convertit une archive sans jamais poser ses fichiers sur le disque.
 pub fn convert(
     archive: &Archive,
@@ -174,8 +189,12 @@ pub fn convert(
         return Err(Error::AlreadyExists(destination.display().to_string()));
     }
     let plan = EditPlan::default();
-    let (temp, report) = rewrite(archive, password, destination, options, &plan, limits, control)?;
+    let options = keep_names_hidden(archive, options, limits, control);
+    let (temp, report) = rewrite(archive, password, destination, &options, &plan, limits, control)?;
     inputs::persist(temp, destination, false)?;
+    if let Some(origin) = archive.source().path() {
+        motw::copy(origin, destination);
+    }
     Ok(report)
 }
 
@@ -193,9 +212,17 @@ pub fn edit(
     }
     let archive = Archive::open(source)?;
     let options = WriteOptions { format: archive.format(), ..options.clone() };
+    let options = keep_names_hidden(&archive, &options, limits, control);
     let password = options.password.as_deref();
     let (temp, report) = rewrite(&archive, password, path, &options, plan, limits, control)?;
+    if let Some(first) = report.skipped.first().filter(|_| !plan.accept_losses) {
+        return Err(Error::WouldLose { count: report.skipped.len(), first: first.clone() });
+    }
+    let mark = motw::read(path);
     inputs::persist(temp, path, true)?;
+    if let Some(mark) = mark {
+        let _ = motw::write(path, &mark);
+    }
     Ok(report)
 }
 

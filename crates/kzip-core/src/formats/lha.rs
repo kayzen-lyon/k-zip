@@ -25,8 +25,12 @@ impl Walk for Lha {
                 ..Entry::new(index, header.parse_pathname_to_str(), kind)
             };
             index += 1;
-            let flow = if entry.is_dir() || !reader.is_decoder_supported() {
+            let flow = if entry.is_dir() {
                 visit(entry, &mut io::empty())?
+            } else if !reader.is_decoder_supported() {
+                // Surtout pas un fichier vide : il passerait pour lu, et pour sain.
+                let method = entry.method.clone().unwrap_or_default();
+                visit(entry, &mut Unsupported(method))?
             } else {
                 visit(entry, &mut ctx.guard.wrap(Checked(&mut reader)))?
             };
@@ -34,6 +38,15 @@ impl Walk for Lha {
                 return Ok(());
             }
         }
+    }
+}
+
+/// Contenu que l'on ne sait pas décoder : toute lecture échoue.
+struct Unsupported(String);
+
+impl Read for Unsupported {
+    fn read(&mut self, _: &mut [u8]) -> io::Result<usize> {
+        Err(Error::UnsupportedFeature(format!("méthode de compression LHA {}", self.0)).into())
     }
 }
 

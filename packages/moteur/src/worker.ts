@@ -74,6 +74,8 @@ self.onmessage = async (event: MessageEvent<{ id: number; name: keyof Calls; arg
     const value = run(...args)
     self.postMessage({ id, value }, { transfer: transferable(value) })
   } catch (cause) {
+    // Un arrêt brutal laisse la mémoire du moteur incohérente : la page repart d'un fil neuf.
+    if (cause instanceof WebAssembly.RuntimeError) return reportError(cause)
     const error = EngineError.from(cause)
     self.postMessage({ id, error: { code: error.code, message: error.message } })
   }

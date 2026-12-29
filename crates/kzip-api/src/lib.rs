@@ -14,6 +14,7 @@ use axum::routing::{get, post};
 use jobs::Jobs;
 use kzip_core::Limits;
 use kzip_security::Scanner;
+use std::future::Future;
 use std::io;
 use std::net::SocketAddr;
 use std::path::PathBuf;
@@ -44,10 +45,15 @@ impl Config {
     }
 }
 
+/// Archives reçues et pas encore traitées.
+const MAX_UPLOADS: usize = 8;
+const MAX_JSON: usize = 1024 * 1024;
+
 pub(crate) struct Shared {
     config: Config,
     jobs: Jobs,
     slots: Arc<Semaphore>,
+    uploads: Arc<Semaphore>,
 }
 
 pub(crate) type App = Arc<Shared>;
@@ -65,11 +71,12 @@ pub fn router(config: Config) -> io::Result<Router> {
     }
     let root = config.root.as_ref().map(std::fs::canonicalize).transpose()?;
     let slots = Arc::new(Semaphore::new(config.workers.max(1)));
-    let app = Arc::new(Shared { config: Config { root, ..config }, jobs: Jobs::default(), slots });
+    let uploads = Arc::new(Semaphore::new(MAX_UPLOADS));
+    let app = Arc::new(Shared { config: Config { root, ..config }, jobs: Jobs::default(), slots, uploads });
     Ok(Router::new()
         .route("/api/v1/archive/formats", get(routes::formats))
         .route("/api/v1/archive/inspect", post(routes::inspect))
-        .route("/api/v1/archive/extract", post(routes::extract))
+        .route("/api/v1/archive/extract", post(routes::extract).layer(DefaultBodyLimit::max(MAX_JSON)))
         .route("/api/v1/security/scan", post(routes::scan))
         .route("/api/v1/security/jobs/{id}", get(routes::job).delete(routes::cancel))
         .layer(axum::middleware::from_fn_with_state(Arc::clone(&app), access::check))
@@ -78,18 +85,52 @@ pub fn router(config: Config) -> io::Result<Router> {
         .with_state(app))
 }
 
+async fn listen(
+    config: Config,
+    port: u16,
+    ready: impl FnOnce(SocketAddr),
+    stop: impl Future<Output = ()> + Send + 'static,
+) -> io::Result<()> {
+    let router = router(config)?;
+    // 127.0.0.1 en dur : aucun réglage ne peut ouvrir ce service au réseau.
+    let listener = tokio::net::TcpListener::bind(("127.0.0.1", port)).await?;
+    ready(listener.local_addr()?);
+    axum::serve(listener, router).with_graceful_shutdown(stop).await
+}
+
+fn runtime() -> io::Result<tokio::runtime::Runtime> {
+    tokio::runtime::Builder::new_multi_thread().enable_all().build()
+}
+
 /// Sert l'API jusqu'à Ctrl+C. `ready` reçoit l'adresse réellement ouverte.
 pub fn serve(config: Config, port: u16, ready: impl FnOnce(SocketAddr)) -> io::Result<()> {
-    let runtime = tokio::runtime::Builder::new_multi_thread().enable_all().build()?;
-    runtime.block_on(async {
-        let router = router(config)?;
-        // 127.0.0.1 en dur : aucun réglage ne peut ouvrir ce service au réseau.
-        let listener = tokio::net::TcpListener::bind(("127.0.0.1", port)).await?;
-        ready(listener.local_addr()?);
-        axum::serve(listener, router)
-            .with_graceful_shutdown(async {
-                let _ = tokio::signal::ctrl_c().await;
-            })
-            .await
-    })
+    runtime()?.block_on(listen(config, port, ready, async {
+        let _ = tokio::signal::ctrl_c().await;
+    }))
+}
+
+/// Service lancé depuis une application. L'abandonner l'arrête.
+pub struct Service {
+    pub address: SocketAddr,
+    _stop: tokio::sync::oneshot::Sender<()>,
+}
+
+pub fn start(config: Config, port: u16) -> io::Result<Service> {
+    let runtime = runtime()?;
+    let (stop, stopped) = tokio::sync::oneshot::channel::<()>();
+    let (told, heard) = std::sync::mpsc::channel();
+    std::thread::Builder::new().name("kzip-api".into()).spawn(move || {
+        let ready = {
+            let told = told.clone();
+            move |address| drop(told.send(Ok(address)))
+        };
+        let wait = async {
+            let _ = stopped.await;
+        };
+        if let Err(error) = runtime.block_on(listen(config, port, ready, wait)) {
+            let _ = told.send(Err(error));
+        }
+    })?;
+    let address = heard.recv().map_err(io::Error::other)??;
+    Ok(Service { address, _stop: stop })
 }

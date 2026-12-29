@@ -157,6 +157,7 @@ fn modification() {
             rename: vec![("Dossier été/vide.bin".into(), "Dossier été/rien.bin".into())],
             add: vec![extra],
             add_into: "nouveau".into(),
+            ..EditPlan::default()
         };
         let o = options(name).write;
         let report = edit::edit(&path, &o, &plan, &Limits::default(), &Control::default()).unwrap();
@@ -237,4 +238,20 @@ fn format_reconnu_au_contenu() {
     pack(&sample(dir.path()), &path, &options("a.7z"));
     let archive = Archive::open(Source::from_bytes("facture.pdf", fs::read(&path).unwrap())).unwrap();
     assert_eq!(archive.format(), format_from_name("x.7z").unwrap());
+}
+
+#[test]
+fn les_noms_caches_le_restent() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut o = options("a.7z");
+    o.write.password = Some("secret".into());
+    o.write.encrypt_names = true;
+    let path = dir.path().join("a.7z");
+    pack(&sample(dir.path()), &path, &o);
+    o.write.encrypt_names = false;
+    let plan = EditPlan { remove: vec!["Dossier été/lisez-moi.txt".into()], ..EditPlan::default() };
+    edit::edit(&path, &o.write, &plan, &Limits::default(), &Control::default()).unwrap();
+    let archive = open(&path);
+    let list = archive.list(None, &guard(Limits::default(), &archive));
+    assert!(matches!(list, Err(Error::PasswordRequired)), "les noms sont lisibles");
 }

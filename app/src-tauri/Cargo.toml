@@ -1,0 +1,36 @@
+[package]
+name = "kzip-app"
+description = "K. Zip pour Windows, macOS et Linux"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+publish = false
+
+[lib]
+name = "kzip_app"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "kzip-app"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+kzip-core = { workspace = true, features = ["native"] }
+kzip-security = { workspace = true, features = ["native"] }
+kzip-api = { path = "../../crates/kzip-api" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+
+[lints]
+workspace = true

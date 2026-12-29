@@ -1,0 +1,16 @@
+# K. Zip
+
+> Archiveur libre (licence MIT) et gratuit de KAYZEN. Il compresse, extrait et analyse les archives sur l'appareil, sans compte, sans publicité et sans mesure d'usage.
+
+- Formats : 23 en lecture, dont ZIP, 7z, RAR, TAR, ISO, CAB, DEB et RPM ; 15 en création. K. Zip ne crée pas de RAR.
+- Sécurité : chemins piégés, bombes de décompression, liens, fausses extensions et doublons cachés sont signalés avant l'extraction. L'antivirus de la machine est consulté (AMSI sous Windows, ClamAV ailleurs). « Sain » n'est pas une garantie.
+- Chiffrement : AES-256 pour ZIP et 7z.
+- Limite du navigateur et du téléphone : 1 Go par archive.
+
+## Pages
+- [Accueil](https://zip.kayzen-lyon.com/)
+- [Télécharger](https://zip.kayzen-lyon.com/telecharger) : état réel de chaque plateforme et empreintes SHA-256
+- [Sécurité](https://zip.kayzen-lyon.com/securite) : contrôles, résultats possibles, limites
+- [Développeurs](https://zip.kayzen-lyon.com/developpeurs) : ligne de commande, service local, bibliothèque Rust, client TypeScript
+- [Version navigateur](https://zip.kayzen-lyon.com/app/)
+- [Code source](https://github.com/kayzen-lyon/k-zip)

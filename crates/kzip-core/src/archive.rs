@@ -9,6 +9,13 @@ pub struct Archive {
     adapter: Box<dyn Adapter>,
 }
 
+/// Une bibliothèque de format qui panique sur un fichier piégé devient une erreur
+/// ordinaire : l'appelant peut nettoyer, et la fenêtre ou le service reste debout.
+fn contained<T>(run: impl FnOnce() -> Result<T>) -> Result<T> {
+    std::panic::catch_unwind(std::panic::AssertUnwindSafe(run))
+        .unwrap_or_else(|_| Err(Error::Corrupt("structure incohérente".into())))
+}
+
 impl Archive {
     pub fn open(source: Source) -> Result<Self> {
         let format = crate::detect::detect(&source)?;
@@ -28,7 +35,7 @@ impl Archive {
     }
 
     pub fn list(&self, password: Option<&str>, guard: &Guard) -> Result<Vec<Entry>> {
-        self.adapter.list(&self.ctx(password, guard)).map_err(|e| guard.explain(e))
+        contained(|| self.adapter.list(&self.ctx(password, guard))).map_err(|e| guard.explain(e))
     }
 
     /// Parcourt les entrées voulues dans l'ordre de l'archive.
@@ -39,14 +46,12 @@ impl Archive {
         wanted: &dyn Fn(&Entry) -> bool,
         sink: &mut dyn Sink,
     ) -> Result<()> {
-        self.adapter
-            .read(&self.ctx(password, guard), wanted, sink)
-            .map_err(|e| guard.explain(e))
+        contained(|| self.adapter.read(&self.ctx(password, guard), wanted, sink)).map_err(|e| guard.explain(e))
     }
 
     /// Particularités de structure utiles à l'analyse de sécurité.
     pub fn quirks(&self) -> Result<Vec<formats::Quirk>> {
-        self.adapter.quirks(&self.source)
+        contained(|| self.adapter.quirks(&self.source))
     }
 
     /// Lit une seule entrée en mémoire, sans dépasser `max` octets.

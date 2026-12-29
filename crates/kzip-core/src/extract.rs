@@ -46,6 +46,8 @@ pub enum Layout {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ContentVerdict {
     Accept,
+    /// Écrit, mais sans avoir pu être contrôlé : le rapport le compte.
+    Unchecked,
     Reject(String),
 }
 
@@ -120,6 +122,8 @@ pub struct ExtractReport {
     pub skipped: Vec<Skipped>,
     pub renamed: Vec<Renamed>,
     pub failures: Vec<Failure>,
+    /// Fichiers écrits sans que l'antivirus demandé ait pu les contrôler.
+    pub not_scanned: u64,
 }
 
 impl ExtractReport {
@@ -134,7 +138,7 @@ pub fn extract(archive: &Archive, options: &ExtractOptions, control: Control) ->
     // Deux compteurs : lister un TAR.GZ relit tout le flux, ce ne doit pas compter double.
     let entries = archive.list(password, &Guard::new(options.limits.clone(), control.clone(), len))?;
     let wanted = |e: &Entry| options.selection.as_ref().is_none_or(|s| s.contains(&e.index));
-    let total: u64 = entries.iter().filter(|e| wanted(e)).filter_map(|e| e.size).sum();
+    let total: u64 = entries.iter().filter(|e| wanted(e)).filter_map(|e| e.size).fold(0, u64::saturating_add);
 
     fs::create_dir_all(&options.destination)?;
     ensure_space(&options.destination, total, &options.limits)?;
@@ -320,9 +324,8 @@ impl Job<'_> {
         // Écriture sous un nom temporaire : un fichier incomplet n'est jamais visible.
         let mut temp = tempfile::Builder::new().prefix(".kzip-").suffix(".part").tempfile_in(&parent)?;
         let bytes = self.copy(entry, data, temp.as_file_mut())?;
-        if let Some(inspector) = self.options.inspector
-            && let ContentVerdict::Reject(reason) = inspector.inspect(entry, temp.path())
-        {
+        let verdict = self.options.inspector.map_or(ContentVerdict::Accept, |i| i.inspect(entry, temp.path()));
+        if let ContentVerdict::Reject(reason) = verdict {
             return self.skip(entry, SkipReason::RejectedByScanner, Some(reason));
         }
         apply_metadata(temp.as_file(), entry);
@@ -342,6 +345,7 @@ impl Job<'_> {
         self.publish(entry, clean, target);
         self.report.files += 1;
         self.report.bytes += bytes;
+        self.report.not_scanned += u64::from(verdict == ContentVerdict::Unchecked);
         Ok(Flow::Continue)
     }
 
@@ -365,8 +369,17 @@ impl Job<'_> {
                 Err(e) if e.kind() == io::ErrorKind::Interrupted => continue,
                 Err(e) => return Err(e.into()),
             };
-            out.write_all(&buffer[..n])?;
             written += n as u64;
+            // Seconde barrière : même un adaptateur qui oublierait de compter s'arrête ici.
+            self.guard.check()?;
+            let limits = self.guard.limits();
+            if written > limits.max_entry_bytes {
+                return Err(self.guard.trip(LimitKind::FileSize, limits.max_entry_bytes));
+            }
+            if self.report.bytes + written > limits.max_total_bytes {
+                return Err(self.guard.trip(LimitKind::TotalSize, limits.max_total_bytes));
+            }
+            out.write_all(&buffer[..n])?;
             self.guard.control().report(&Progress {
                 phase: Phase::Extracting,
                 current: entry.path.clone(),

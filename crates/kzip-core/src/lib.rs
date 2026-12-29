@@ -39,7 +39,7 @@ pub mod split;
 
 mod archive;
 
-pub use archive::{Archive, Failure};
+pub use archive::{Archive, Failure, TestReport};
 pub use control::{CancelToken, Control, Guard, Phase, Progress};
 pub use detect::{Codec, Container, Format};
 pub use entry::{Entry, EntryKind};

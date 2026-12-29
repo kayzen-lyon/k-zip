@@ -31,16 +31,20 @@ impl Jobs {
         self.0.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
-    /// Ouvre une analyse. `None` si trop d'analyses attendent déjà.
-    pub fn start(&self, id: String) -> Option<CancelToken> {
+    /// Ouvre une analyse. Les plus anciens résultats s'effacent quand la liste est pleine ;
+    /// le nombre d'analyses en cours est déjà borné par les places d'envoi.
+    pub fn start(&self, id: String) -> CancelToken {
         let mut jobs = self.lock();
         jobs.retain(|_, j| matches!(j.state, JobState::Running) || j.changed.elapsed() < KEEP);
         if jobs.len() >= MAX_JOBS {
-            return None;
+            let done = jobs.iter().filter(|(_, j)| !matches!(j.state, JobState::Running));
+            if let Some(oldest) = done.min_by_key(|(_, j)| j.changed).map(|(id, _)| id.clone()) {
+                jobs.remove(&oldest);
+            }
         }
         let cancel = CancelToken::default();
         jobs.insert(id, Job { state: JobState::Running, cancel: cancel.clone(), changed: Instant::now() });
-        Some(cancel)
+        cancel
     }
 
     pub fn finish(&self, id: &str, state: JobState) {

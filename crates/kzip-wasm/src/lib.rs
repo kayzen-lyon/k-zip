@@ -6,7 +6,7 @@
 use kzip_core::create::{self, ArchiveWriter, MemoryOutput, Meta, WriteOptions};
 use kzip_core::formats::{CAPABILITIES, Flow, Sink};
 use kzip_core::hash::{self, Algorithm};
-use kzip_core::{Archive, Failure, Control, Entry, EntryKind, Error, Guard, Limits, Source, inspect, paths};
+use kzip_core::{Archive, Control, Entry, EntryKind, Error, Failure, Guard, Limits, Source, inspect, paths};
 use kzip_security::{Options, analyze};
 use serde::Serialize;
 use std::collections::HashSet;

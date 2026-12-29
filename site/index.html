@@ -1,0 +1,207 @@
+<!--page {"title": "K. Zip : archives ZIP, 7z et RAR, gratuit et sans pub", "description": "Ouvrez, créez et vérifiez vos archives ZIP, 7z, RAR et TAR. Gratuit, open source, sans publicité : Windows, macOS, Linux, Android et navigateur.", "path": "/"}-->
+<main id="contenu">
+  <section class="hero pile-hero" aria-labelledby="hero-titre">
+    <div class="pile-mur" aria-hidden="true">
+      <div class="pile" data-pile>
+        <div class="couche"></div>
+        <div class="couche"></div>
+        <div class="couche"></div>
+        <div class="couche"><img src="/captures/securite-640.webp" width="640" height="400" alt="" decoding="async" /></div>
+        <div class="couche"><img src="/captures/accueil-640.webp" width="640" height="400" alt="" decoding="async" fetchpriority="high" /></div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="pile-copy">
+        <h1 id="hero-titre">Vos archives, ouvertes <span class="accent">sans mauvaise surprise.</span></h1>
+        <p class="lead">K. Zip compresse, extrait et vérifie vos fichiers ZIP, 7z, RAR et 20 autres formats. Chaque archive est contrôlée avant d'écrire sur votre disque. Gratuit, sans publicité, et rien ne quitte votre appareil.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="/telecharger" data-system><span>Télécharger gratuitement</span> <svg width="18" height="18" aria-hidden="true"><use href="#i-download" /></svg></a>
+          <a class="btn btn-outline" href="#essayer">Essayer dans cette page</a>
+        </div>
+        <ul class="chips" aria-label="Points clés">
+          <li class="chip"><svg width="16" height="16" aria-hidden="true"><use href="#i-shield" /></svg>Extraction contrôlée</li>
+          <li class="chip"><svg width="16" height="16" aria-hidden="true"><use href="#i-lock" /></svg>Chiffrement AES-256</li>
+          <li class="chip"><svg width="16" height="16" aria-hidden="true"><use href="#i-code" /></svg>Licence MIT</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sunken" id="essayer" aria-labelledby="essayer-titre">
+    <div class="container">
+      <div class="section-head center">
+        <h2 id="essayer-titre">Déposez une archive. <span class="accent">Voyez ce qu'elle cache.</span></h2>
+        <p>Ce n'est pas une vidéo : le moteur de K. Zip tourne ici, dans votre navigateur. Coupez votre connexion après le chargement, il continue.</p>
+      </div>
+      <div class="essai" data-essai>
+        <div class="essai-depot">
+          <svg width="44" height="44" aria-hidden="true"><use href="#i-layers" /></svg>
+          <strong>Votre ZIP, 7z ou RAR ici</strong>
+          <p>Jusqu'à 1 Go dans le navigateur, bien davantage avec l'application.</p>
+          <div class="essai-boutons">
+            <button class="btn btn-navy" type="button" data-essai-choisir>Choisir une archive</button>
+            <button class="btn btn-outline" type="button" data-essai-piege>Essayer avec une archive piégée</button>
+          </div>
+          <input type="file" data-essai-fichier hidden tabindex="-1" aria-label="Archive à lire" />
+          <p class="essai-etat" role="status" data-essai-etat>Notre exemple piégé est sans danger : ses « programmes » sont vides.</p>
+        </div>
+        <div class="essai-resultat" data-essai-resultat hidden>
+          <div data-essai-contenu></div>
+          <div data-essai-analyse></div>
+          <div class="essai-pied">
+            <p>Une page web ne peut pas interroger votre antivirus. Sur ordinateur, K. Zip le consulte pour chaque fichier.</p>
+            <a class="btn btn-outline btn-sm" href="/app/">Extraire dans l'application web</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fonctionnalites" aria-labelledby="fonctionnalites-titre">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="fonctionnalites-titre">Trois gestes, <span class="accent">et rien à apprendre.</span></h2>
+        <p>Compresser, décompresser, analyser. Les réglages fins existent, ils restent rangés tant que vous n'en avez pas besoin.</p>
+      </div>
+      <div>
+        <article class="scene">
+          <figure class="scene-image"><img src="/captures/securite-1280.webp" width="1280" height="800" loading="lazy" decoding="async" alt="K. Zip signale une archive suspecte : double extension trompeuse et chemin qui sort du dossier." /></figure>
+          <div class="scene-texte">
+            <h3>La facture qui était un programme</h3>
+            <p>« facture.pdf.exe », un chemin qui veut écrire ailleurs, un petit fichier qui en gonfle un énorme : K. Zip vous le dit avant l'extraction, en français, et refuse ce qui sortirait de votre dossier.</p>
+            <ul><li>Structure, noms et contenu contrôlés</li><li>Antivirus de Windows ou ClamAV consulté</li><li>Six résultats possibles, jamais de « 100 % sûr »</li></ul>
+            <a class="btn btn-outline btn-sm" href="/securite">Voir ce qui est contrôlé</a>
+          </div>
+        </article>
+        <article class="scene">
+          <figure class="scene-image"><img src="/captures/compression-1280.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Écran de compression : choix du format, du niveau et du mot de passe." /></figure>
+          <div class="scene-texte">
+            <h3>Une archive que votre destinataire saura ouvrir</h3>
+            <p>ZIP s'ouvre partout, 7z pèse souvent moins lourd, TAR.ZST va vite sur les gros dossiers. K. Zip vous le rappelle au moment de choisir, et protège l'archive par mot de passe si vous le demandez.</p>
+            <ul><li>AES-256 pour ZIP et 7z</li><li>Noms de fichiers masqués avec 7z</li><li>Découpage en volumes sur ordinateur</li></ul>
+          </div>
+        </article>
+        <article class="scene">
+          <figure class="scene-image"><img src="/captures/explorateur-1280.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Explorateur d'archive : dossiers, tailles et répartition du poids par type de fichier." /></figure>
+          <div class="scene-texte">
+            <h3>Regarder sans tout déballer</h3>
+            <p>Parcourez les dossiers, cherchez un nom, lisez un texte ou une image, puis ne sortez que ce qu'il vous faut. Une barre montre quels types de fichiers prennent la place.</p>
+            <ul><li>Aperçu sans extraction</li><li>Ajout, retrait et renommage</li><li>Réparation des ZIP abîmés, conversion de format</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section security" aria-labelledby="controle-titre">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="controle-titre">Rien n'est écrit <span class="gold">avant d'être contrôlé.</span></h2>
+        <p>Une archive peut mentir sur sa taille, ses noms et ses chemins. K. Zip compte les octets réellement produits, pas ceux qu'elle annonce.</p>
+      </div>
+      <ol class="flow reveal">
+        <li class="flow-step"><h3>Reconnaître</h3><p>Le format est lu dans le contenu, pas dans l'extension.</p></li>
+        <li class="flow-step"><h3>Nettoyer</h3><p>Chemins absolus, « .. » et noms interdits sont écartés.</p></li>
+        <li class="flow-step"><h3>Plafonner</h3><p>Taille, nombre de fichiers, rapport de compression et imbrication.</p></li>
+        <li class="flow-step"><h3>Analyser</h3><p>Le contenu passe par les règles de K. Zip et par votre antivirus.</p></li>
+        <li class="flow-step"><h3>Écrire</h3><p>D'abord dans un fichier provisoire, sans écraser l'existant.</p></li>
+      </ol>
+      <div class="stats reveal">
+        <div class="stat"><strong class="gold">23</strong><span>formats ouverts</span></div>
+        <div class="stat"><strong class="gold">0 €</strong><span>toutes les fonctions, pour tous</span></div>
+        <div class="stat"><strong class="gold">0</strong><span>traceur, publicité ou compte</span></div>
+        <div class="stat"><strong class="gold">MIT</strong><span>code ouvert et réutilisable</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="plateformes" aria-labelledby="plateformes-titre">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="plateformes-titre">Le même moteur, <span class="accent">sur tous vos appareils.</span></h2>
+        <p>Un seul cœur écrit en Rust. Le statut de chaque version est affiché tel qu'il est aujourd'hui.</p>
+      </div>
+      <div class="appareils">
+        <a class="appareil" href="/telecharger#windows"><!--statut windows--><strong>Windows</strong><span>Windows 10 et 11, avec le clic droit</span></a>
+        <a class="appareil" href="/telecharger#macos"><!--statut macos-arm--><strong>macOS</strong><span>Puces Apple et Intel</span></a>
+        <a class="appareil" href="/telecharger#linux"><!--statut linux-appimage--><strong>Linux</strong><span>AppImage, .deb et .rpm</span></a>
+        <a class="appareil" href="/telecharger#android"><!--statut android--><strong>Android</strong><span>APK signé, sans accès à Internet</span></a>
+        <a class="appareil" href="/telecharger#iphone"><span class="status ok">Application web</span><strong>iPhone et iPad</strong><span>Depuis Safari, sur l'écran d'accueil</span></a>
+        <a class="appareil" href="/app/"><span class="status ok">Disponible</span><strong>Navigateur</strong><span>Rien à installer, fonctionne hors ligne</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sunken" id="comparatif" aria-labelledby="comparatif-titre">
+    <div class="container">
+      <div class="section-head center">
+        <h2 id="comparatif-titre">K. Zip face aux autres, <span class="accent">y compris là où il perd.</span></h2>
+        <p>D'après les pages officielles de chaque éditeur, consultées le <time datetime="2026-12-29">29 décembre 2026</time>.</p>
+      </div>
+      <div class="table-wrap reveal" role="region" aria-labelledby="comparatif-legende" tabindex="0">
+        <table>
+          <caption class="sr-only" id="comparatif-legende">Comparatif de K. Zip, 7-Zip, WinRAR, WinZip et PeaZip</caption>
+          <thead><tr><th scope="col">Critère</th><th scope="col" class="ours">K. Zip</th><th scope="col">7-Zip</th><th scope="col">WinRAR</th><th scope="col">WinZip</th><th scope="col">PeaZip</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Prix</th><td class="ours">0 €</td><td>0 €</td><td>Licence après 40 jours d'essai</td><td>Abonnement après 21 jours d'essai</td><td>0 €</td></tr>
+            <tr><th scope="row">Code source</th><td class="ours">MIT</td><td>LGPL et BSD, partie unRAR restreinte</td><td>Fermé</td><td>Fermé</td><td>LGPL v3</td></tr>
+            <tr><th scope="row">Créer des fichiers .rar</th><td class="ours">Non</td><td>Non</td><td class="yes">Oui</td><td>Non indiqué</td><td>Si WinRAR est installé</td></tr>
+            <tr><th scope="row">Téléchargement officiel pour Android</th><td class="ours yes">Oui</td><td>Non indiqué</td><td class="yes">Oui</td><td>Non indiqué</td><td>Non indiqué</td></tr>
+            <tr><th scope="row">Utilisable dans le navigateur, sans envoi</th><td class="ours yes">Oui</td><td>Non indiqué</td><td>Non indiqué</td><td>Non indiqué</td><td>Non indiqué</td></tr>
+            <tr><th scope="row">Recul</th><td class="ours">Première version, décembre 2026</td><td>Établi de longue date</td><td>Établi de longue date</td><td>Établi de longue date</td><td>Établi de longue date</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">« Non indiqué » : l'information ne figure pas sur les pages consultées. Sources : <a href="https://www.7-zip.org/">7-Zip</a>, <a href="https://www.win-rar.com/faq0.html">FAQ de WinRAR</a>, <a href="https://www.win-rar.com/download.html">téléchargements de WinRAR</a>, <a href="https://www.winzip.com/en/pricing/">tarifs de WinZip</a>, <a href="https://peazip.github.io/">PeaZip</a>. Les marques citées appartiennent à leurs propriétaires.</p>
+    </div>
+  </section>
+
+  <section class="section" id="formats" aria-labelledby="formats-titre">
+    <div class="container">
+      <div class="section-head center">
+        <h2 id="formats-titre">Ce qu'il ouvre, <span class="accent">ce qu'il crée.</span></h2>
+      </div>
+      <div class="table-wrap formats-wrap" role="region" aria-labelledby="formats-legende" tabindex="0">
+        <table class="formats-table">
+          <caption class="sr-only" id="formats-legende">Formats pris en charge par K. Zip</caption>
+          <thead><tr><th scope="col">Format</th><th scope="col">Ouvrir</th><th scope="col">Créer</th><th scope="col">Modifier</th><th scope="col">Mot de passe</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">ZIP, 7z</th><td class="yes">Oui</td><td class="yes">Oui</td><td class="yes">Oui</td><td class="yes">Oui</td></tr>
+            <tr><th scope="row">TAR, TAR.GZ, TAR.BZ2, TAR.XZ, TAR.ZST, TAR.LZ4, TAR.BR</th><td class="yes">Oui</td><td class="yes">Oui</td><td class="yes">Oui</td><td class="no">Non</td></tr>
+            <tr><th scope="row">GZ, BZ2, XZ, ZST, LZ4, BR</th><td class="yes">Oui</td><td class="yes">Oui</td><td class="no">Non</td><td class="no">Non</td></tr>
+            <tr><th scope="row">RAR</th><td class="yes">Oui</td><td class="no">Non</td><td class="no">Non</td><td class="yes">En lecture</td></tr>
+            <tr><th scope="row">ISO, CAB, DEB, RPM, CPIO, LHA, LZMA</th><td class="yes">Oui</td><td class="no">Non</td><td class="no">Non</td><td class="no">Non</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sunken" id="faq" aria-labelledby="faq-titre">
+    <div class="container">
+      <div class="section-head center"><h2 id="faq-titre">Vos questions</h2></div>
+      <div class="faq">
+        <details><summary>K. Zip est-il vraiment gratuit ?</summary><p>Oui, pour un usage personnel comme professionnel. Il n'y a ni version payante, ni publicité, ni compte à créer. Le code est publié sous licence MIT : vous pouvez l'utiliser, le modifier et l'intégrer à vos produits.</p></details>
+        <details><summary>Mes fichiers sont-ils envoyés quelque part ?</summary><p>Non. L'application pour ordinateur, l'application Android et la version navigateur travaillent sur votre appareil. K. Zip ne contient aucune mesure d'audience et ne vérifie pas les mises à jour à votre insu.</p></details>
+        <details><summary>Peut-il ouvrir les fichiers RAR ?</summary><p>Oui, y compris protégés par mot de passe. En revanche, il n'en crée pas : le format RAR appartient à son éditeur, qui en réserve la création à ses propres logiciels. Pour créer une archive, choisissez ZIP ou 7z.</p></details>
+        <details><summary>« Sain » veut-il dire sans danger ?</summary><p>Non. « Sain » signifie que les contrôles de K. Zip et l'antivirus consulté n'ont rien relevé. Aucune analyse ne garantit l'absence totale de danger : en cas de doute, demandez confirmation à l'expéditeur.</p></details>
+        <details><summary>Pourquoi Windows affiche-t-il un avertissement à l'installation ?</summary><p>L'installateur n'est pas encore signé avec un certificat payant de signature de code. Windows SmartScreen prévient donc au premier lancement. Vérifiez l'empreinte SHA-256 affichée sur la page Télécharger avant de continuer.</p></details>
+        <details><summary>Et sur iPhone ?</summary><p>K. Zip s'utilise dès maintenant depuis Safari : ouvrez l'application web, puis « Partager » et « Sur l'écran d'accueil ». Le projet iOS est prêt dans le code source ; il n'est pas publié sur l'App Store.</p></details>
+        <details><summary>Que faire si j'ai oublié le mot de passe d'une archive ?</summary><p>K. Zip ne peut pas le retrouver, et personne chez KAYZEN non plus. C'est le principe du chiffrement AES-256. Conservez vos mots de passe dans un gestionnaire.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="cta-titre">
+    <div class="container">
+      <div class="cta-box reveal">
+        <h2 id="cta-titre">La prochaine pièce jointe, ouvrez-la avec K. Zip.</h2>
+        <p>Quelques mégaoctets, aucune inscription. Et si vous ne voulez rien installer, la version navigateur fait le travail.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-light" href="/telecharger" data-system><span>Télécharger gratuitement</span></a>
+          <a class="btn btn-outline" href="/app/">Ouvrir dans le navigateur</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

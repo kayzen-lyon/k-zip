@@ -9,6 +9,7 @@ use kzip_core::inputs::CreateOptions;
 use kzip_core::{Archive, Control, Guard, Limits, Source, paths};
 use proptest::prelude::*;
 use std::fs;
+use std::io::{Cursor, Write};
 use std::sync::LazyLock;
 
 const NAMES: [&str; 8] = ["a.zip", "a.7z", "a.tar", "a.tar.gz", "a.tar.bz2", "a.tar.xz", "a.tar.zst", "a.tar.lz4"];
@@ -27,8 +28,48 @@ static SEEDS: LazyLock<Vec<(String, Vec<u8>)>> = LazyLock::new(|| {
             pack(&input, &path, &CreateOptions { write, ..CreateOptions::default() });
             ((*name).to_owned(), fs::read(&path).unwrap())
         })
+        .chain([("a.ar".to_owned(), ar_seed()), ("a.cpio".to_owned(), cpio_seed()), ("a.cab".to_owned(), cab_seed()), ("a.lzh".to_owned(), lha_seed())])
         .collect()
 });
+
+fn ar_seed() -> Vec<u8> {
+    let mut out = ar::GnuBuilder::new(Vec::new(), vec![b"un-nom-de-fichier-plutot-long.txt".to_vec(), b"b".to_vec()]);
+    for name in ["un-nom-de-fichier-plutot-long.txt", "b"] {
+        out.append(&ar::Header::new(name.into(), 7), &b"bonjour"[..]).unwrap();
+    }
+    out.into_inner().unwrap()
+}
+
+fn cpio_seed() -> Vec<u8> {
+    let mut writer = cpio::newc::Builder::new("a.txt").mode(0o100_644).write(Vec::new(), 7);
+    writer.write_all(b"bonjour").unwrap();
+    cpio::newc::trailer(writer.finish().unwrap()).unwrap()
+}
+
+fn cab_seed() -> Vec<u8> {
+    let mut builder = cab::CabinetBuilder::new();
+    let folder = builder.add_folder(cab::CompressionType::MsZip);
+    folder.add_file("a.txt");
+    folder.add_file("b.txt");
+    let mut writer = builder.build(Cursor::new(Vec::new())).unwrap();
+    while let Some(mut file) = writer.next_file().unwrap() {
+        file.write_all(&noise(500, 9)).unwrap();
+    }
+    writer.finish().unwrap().into_inner()
+}
+
+/// LHA de niveau 0, sans compression.
+fn lha_seed() -> Vec<u8> {
+    let mut h = vec![0, 0];
+    h.extend(b"-lh0-");
+    h.extend([7, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0x21, 0x5A, 0x20, 0, 5]);
+    h.extend(b"a.txt");
+    h.extend([0, 0]);
+    h[0] = (h.len() - 2) as u8;
+    h[1] = h[2..].iter().fold(0, |s: u8, b| s.wrapping_add(*b));
+    h.extend(b"bonjour\0");
+    h
+}
 
 fn small() -> Limits {
     Limits {
@@ -42,11 +83,11 @@ fn small() -> Limits {
 }
 
 proptest! {
-    #![proptest_config(ProptestConfig { cases: 400, failure_persistence: None, ..ProptestConfig::default() })]
+    #![proptest_config(ProptestConfig { cases: 600, failure_persistence: None, ..ProptestConfig::default() })]
 
     #[test]
     fn mutations(
-        which in 0..NAMES.len(),
+        which in 0..SEEDS.len(),
         edits in prop::collection::vec((any::<prop::sample::Index>(), any::<u8>()), 1..12),
         cut in prop::option::weighted(0.3, any::<prop::sample::Index>()),
     ) {

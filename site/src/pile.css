@@ -1,0 +1,70 @@
+/* Premier écran : texte à gauche, pile de fenêtres à droite sur un aplat navy coupé en biais. */
+.pile-hero { position: relative; overflow: hidden; display: grid; align-items: center; min-height: min(calc(100svh - 112px), 50rem); padding-block: clamp(2.5rem, 5vw, 4rem); }
+.pile-hero .container { display: block; position: relative; }
+.pile-copy { max-width: min(37rem, 47%); }
+.pile-copy h1 { font-size: clamp(2.125rem, 1.35rem + 2.9vw, 3.75rem); }
+.pile-mur { position: absolute; inset: 0 0 0 50%; clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); background: var(--navy-deep); overflow: hidden; }
+.pile { --tasse: 0; --ecart: calc(96px - 72px * var(--tasse)); position: absolute; left: 55%; top: 52%; width: 440px; height: 440px; margin: -220px 0 0 -220px; transform-style: preserve-3d; transform: rotateX(56deg) rotateZ(-45deg) scale(calc(0.98 - 0.12 * var(--tasse))); }
+.pile.est-prete, .pile.est-prete .couche { transition: transform 0.9s var(--ease-out); }
+.couche { position: absolute; inset: 0; border-radius: 34px; transform-style: preserve-3d; background: var(--dessus); transform: translateZ(calc(var(--ecart) * var(--rang))); backface-visibility: hidden; }
+/* Épaisseur : deux copies de la couche, juste en dessous, dans un ton plus sombre. */
+.couche::before, .couche::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--tranche); }
+.couche::before { transform: translateZ(-7px); }
+.couche::after { transform: translateZ(-14px); }
+.couche:nth-child(1) { --rang: -2; --dessus: #1f3b61; --tranche: #0c1c30; }
+.couche:nth-child(2) { --rang: -1; --dessus: #b7481f; --tranche: #7d2f13; }
+.couche:nth-child(3) { --rang: 0; --dessus: #2c5b7d; --tranche: #1c4059; }
+.couche:nth-child(4) { --rang: 1; --dessus: #c9d4e3; --tranche: #7d8ca1; }
+.couche:nth-child(5) { --rang: 2; --dessus: #d3602f; --tranche: #8f3515; }
+.couche img { position: absolute; inset: 16px; width: calc(100% - 32px); height: calc(100% - 32px); object-fit: cover; object-position: left top; border-radius: 22px; }
+
+@media (max-width: 900px) {
+  .pile-hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding-bottom: 0; }
+  .pile-copy { max-width: none; }
+  .pile-mur { order: 2; position: relative; inset: auto; height: 420px; margin-top: 2rem; clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%); }
+  .pile { --ecart: calc(92px - 70px * var(--tasse)); left: 50%; width: 300px; height: 300px; margin: -150px 0 0 -150px; top: 57%; }
+  .couche { border-radius: 24px; }
+  .couche img { inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); border-radius: 15px; }
+}
+
+/* Boutons de service : navy, pour laisser le terracotta à l'action principale. */
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-navy:hover { background: var(--navy-deep); }
+:root[data-theme='dark'] .btn-navy { background: #dfe6ef; color: #132944; }
+:root[data-theme='dark'] .btn-navy:hover { background: #fff; }
+
+/* Fonctions : une capture à côté de son texte, en alternance. */
+.scene { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.scene + .scene { margin-top: clamp(3.5rem, 8vw, 6rem); }
+.scene:nth-child(even) .scene-image { order: 2; }
+.scene:nth-child(even) { grid-template-columns: 1fr 1.25fr; }
+.scene-image { margin: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); background: var(--card); }
+.scene-image img { width: 100%; height: auto; }
+.scene-texte { display: grid; gap: 0.9rem; justify-items: start; }
+.scene-texte h3 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; }
+.scene-texte p { color: var(--muted); max-width: 46ch; }
+.scene-texte ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
+.scene-texte li { padding-left: 1.6rem; position: relative; }
+.scene-texte li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 0.9rem; height: 3px; border-radius: 2px; background: var(--primary); }
+@media (max-width: 900px) {
+  .scene, .scene:nth-child(even) { grid-template-columns: 1fr; gap: 1.4rem; }
+  .scene:nth-child(even) .scene-image { order: 0; }
+}
+
+/* Plateformes */
+.appareils { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.appareil { display: grid; gap: 0.5rem; align-content: start; padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s; }
+.appareil:hover { border-color: var(--heading); box-shadow: var(--shadow); }
+.appareil strong { font: 700 1.2rem/1.2 var(--display); color: var(--heading); }
+.appareil > span:last-child { color: var(--muted); font-size: 0.95rem; }
+.appareil .status { justify-self: start; }
+@media (max-width: 900px) { .appareils { grid-template-columns: 1fr; gap: 0.75rem; } }
+
+.hash-line { margin-top: 0.8rem; font-size: 0.85rem; color: var(--muted); }
+.formats-table { min-width: 0; }
+.formats-table th, .formats-table td { padding: 0.65rem 1rem; }
+.formats-wrap { max-width: 54rem; margin-inline: auto; }
+.code-bloc { margin: 1rem 0; padding: 1.1rem 1.3rem; border-radius: var(--radius); background: var(--navy-deep); color: #dfe6ef; overflow-x: auto; font: 0.88rem/1.7 ui-monospace, Consolas, monospace; }
+.article .code-bloc code { padding: 0; border: 0; background: none; color: inherit; font-size: inherit; }
+:root.no-motion .pile { --tasse: 0 !important; }
+.article .breadcrumb ol, .article .toc { padding-left: 0; }

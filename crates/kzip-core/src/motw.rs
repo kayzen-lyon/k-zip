@@ -24,12 +24,34 @@ fn stream(path: &Path) -> std::path::PathBuf {
     name.into()
 }
 
-#[cfg(not(windows))]
+/// Équivalent macOS : la quarantaine, que lit Gatekeeper.
+#[cfg(target_os = "macos")]
+const QUARANTINE: &str = "com.apple.quarantine";
+
+#[cfg(target_os = "macos")]
+pub fn read(archive: &Path) -> Option<Vec<u8>> {
+    xattr::get(archive, QUARANTINE).ok().flatten()
+}
+
+#[cfg(target_os = "macos")]
+pub fn write(file: &Path, mark: &[u8]) -> std::io::Result<()> {
+    xattr::set(file, QUARANTINE, mark)
+}
+
+/// Reporte l'étiquette d'une archive sur celle qui en est tirée. Un disque FAT ne la
+/// connaît pas : ce n'est pas une erreur.
+pub fn copy(from: &Path, to: &Path) {
+    if let Some(mark) = read(from) {
+        let _ = write(to, &mark);
+    }
+}
+
+#[cfg(not(any(windows, target_os = "macos")))]
 pub fn read(_archive: &Path) -> Option<Vec<u8>> {
     None
 }
 
-#[cfg(not(windows))]
+#[cfg(not(any(windows, target_os = "macos")))]
 pub fn write(_file: &Path, _mark: &[u8]) -> std::io::Result<()> {
     Ok(())
 }

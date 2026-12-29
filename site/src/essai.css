@@ -1,0 +1,30 @@
+/* Démonstration : le vrai moteur, dans la page. */
+.essai { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--shadow); overflow: hidden; }
+.essai-depot { display: grid; justify-items: center; gap: 0.9rem; padding: clamp(1.75rem, 5vw, 3.25rem); margin: 1rem; border: 2px dashed #7d8ca1; border-radius: var(--radius); text-align: center; transition: background 0.2s, border-color 0.2s; }
+.essai.est-survole .essai-depot { border-color: var(--primary); background: var(--primary-soft); }
+.essai-depot strong { font: 800 clamp(1.3rem, 1rem + 1.3vw, 1.8rem)/1.2 var(--display); color: var(--heading); }
+.essai-depot p { color: var(--muted); }
+.essai-boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; }
+.essai-etat { min-height: 1.6em; color: var(--muted); font-weight: 600; }
+.essai-etat[data-erreur='true'] { color: var(--danger); }
+.essai-resultat { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border); }
+.essai-resultat[hidden] { display: none; }
+.essai-resultat > div { padding: 1.5rem clamp(1.1rem, 3vw, 2rem); min-width: 0; }
+.essai-resultat > div + div { border-left: 1px solid var(--border); }
+.essai-resultat h3 { overflow-wrap: anywhere; }
+.essai-resultat small { color: var(--muted); }
+.essai-verdict { display: inline-block; margin: 0 0 0.5rem; padding: 0.3rem 0.9rem; border-radius: 99px; color: #fff; font: 700 0.95rem/1.4 var(--display); background: #047756; }
+.essai-verdict[data-ton='alerte'] { background: #a54c09; }
+.essai-verdict[data-ton='danger'] { background: #b81e1e; }
+.essai-verdict[data-ton='calme'] { background: #2c5b7d; }
+.essai-resultat ul { list-style: none; margin: 0.9rem 0 0; padding: 0; }
+.essai-resultat li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-top: 1px solid var(--border); font-size: 0.93rem; }
+.essai-resultat li span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.essai-resultat li b { display: block; color: var(--heading); }
+.essai-resultat li span:last-child:not(:first-child) { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+.essai-pied { grid-column: 1 / -1; border-left: 0 !important; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; background: var(--sunken); }
+.essai-pied p { color: var(--muted); font-size: 0.92rem; max-width: 60ch; }
+@media (max-width: 760px) {
+  .essai-resultat { grid-template-columns: minmax(0, 1fr); }
+  .essai-resultat > div + div { border-left: 0; border-top: 1px solid var(--border); }
+}

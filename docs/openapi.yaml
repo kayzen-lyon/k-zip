@@ -1,0 +1,72 @@
+openapi: 3.1.0
+info:
+  title: Service local de K. Zip
+  version: 0.1.0
+  license: { name: MIT, identifier: MIT }
+  description: >
+    Lancé par `kzip serve`. N'écoute que sur 127.0.0.1. Toute requête portant l'en-tête Origin est refusée :
+    le service n'est pas destiné aux pages web. Les plafonds serrés s'appliquent.
+servers: [{ url: "http://127.0.0.1:7319/api/v1" }]
+security: [{ jeton: [] }]
+paths:
+  /archive/formats:
+    get:
+      summary: Formats pris en charge
+      responses: { "200": { description: Liste, content: { application/json: { schema: { type: array, items: { type: object } } } } } }
+  /archive/inspect:
+    post:
+      summary: Contenu et constats de structure, sans extraire
+      parameters: [{ $ref: "#/components/parameters/nom" }, { $ref: "#/components/parameters/motDePasse" }]
+      requestBody: { $ref: "#/components/requestBodies/archive" }
+      responses:
+        "200": { description: Résumé, constats et entrées, content: { application/json: { schema: { type: object } } } }
+        default: { $ref: "#/components/responses/erreur" }
+  /archive/extract:
+    post:
+      summary: Extrait une archive déjà présente sous la racine (--root)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [archive, destination]
+              additionalProperties: false
+              properties:
+                archive: { type: string, description: Chemin relatif à la racine }
+                destination: { type: string, description: Chemin relatif à la racine }
+                password: { type: string }
+                overwrite: { enum: [rename, skip, replace, fail], default: rename }
+                layout: { enum: [smart, flat, subfolder], default: smart }
+      responses:
+        "200": { description: Rapport d'extraction, content: { application/json: { schema: { type: object } } } }
+        default: { $ref: "#/components/responses/erreur" }
+  /security/scan:
+    post:
+      summary: Lance une analyse complète
+      parameters: [{ $ref: "#/components/parameters/nom" }, { $ref: "#/components/parameters/motDePasse" }]
+      requestBody: { $ref: "#/components/requestBodies/archive" }
+      responses:
+        "202": { description: Analyse lancée, content: { application/json: { schema: { type: object, properties: { id: { type: string }, state: { const: running } } } } } }
+        default: { $ref: "#/components/responses/erreur" }
+  /security/jobs/{id}:
+    parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+    get:
+      summary: État d'une analyse, gardé une heure au plus
+      responses:
+        "200": { description: "running, done (avec report), failed ou cancelled", content: { application/json: { schema: { type: object } } } }
+        default: { $ref: "#/components/responses/erreur" }
+    delete:
+      summary: Annule une analyse
+      responses: { "204": { description: Annulation demandée }, default: { $ref: "#/components/responses/erreur" } }
+components:
+  securitySchemes: { jeton: { type: http, scheme: bearer } }
+  parameters:
+    nom: { name: name, in: query, schema: { type: string }, description: Nom d'origine du fichier }
+    motDePasse: { name: X-KZip-Password, in: header, schema: { type: string }, description: Octets UTF-8 }
+  requestBodies:
+    archive: { required: true, content: { application/octet-stream: { schema: { type: string, format: binary } } } }
+  responses:
+    erreur:
+      description: Refus ou échec
+      content: { application/json: { schema: { type: object, properties: { error: { type: object, properties: { code: { type: string }, message: { type: string } } } } } } }

@@ -1,0 +1,16 @@
+name: Outils web
+description: Node, pnpm et moteur compilé pour le navigateur.
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v6
+    - uses: actions/setup-node@v7
+      with: { node-version: 26, cache: pnpm }
+    - shell: bash
+      run: |
+        rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
+        rustup default stable
+        version=$(grep -A1 'name = "wasm-bindgen"' Cargo.lock | grep version | cut -d'"' -f2)
+        cargo install wasm-bindgen-cli --version "$version" --locked
+        pnpm install --frozen-lockfile
+        pnpm wasm

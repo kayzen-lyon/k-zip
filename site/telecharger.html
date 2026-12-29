@@ -1,0 +1,78 @@
+<!--page {"title": "Télécharger K. Zip : Windows, macOS, Linux, Android", "description": "Installez K. Zip gratuitement sur Windows, macOS, Linux et Android, ou utilisez-le sur iPhone depuis Safari. Empreinte SHA-256 pour chaque fichier.", "path": "/telecharger"}-->
+<main id="contenu" class="article wide">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li><span aria-current="page">Télécharger</span></li></ol></nav>
+    <h1>K. Zip sur <span class="accent">vos appareils</span></h1>
+    <p class="lead">Version {{version}}, publiée le {{dateLongue}}. Gratuit, sans compte. Chaque fichier est accompagné de son empreinte pour vérifier qu'il est bien le nôtre.</p>
+    <nav aria-label="Choisir votre appareil"><ul class="toc">
+      <li><a href="#windows">Windows</a></li><li><a href="#macos">macOS</a></li><li><a href="#linux">Linux</a></li><li><a href="#android">Android</a></li><li><a href="#iphone">iPhone et iPad</a></li><li><a href="#commande">Ligne de commande</a></li><li><a href="#verifier">Vérifier un fichier</a></li>
+    </ul></nav>
+
+    <section class="guide" id="windows" aria-labelledby="t-windows">
+      <h2 id="t-windows">Windows <span class="format">10 et 11, 64 bits</span> <!--statut windows--></h2>
+      <p>S'installe pour votre compte, sans droits d'administrateur. Ajoute « K. Zip » au clic droit et consulte l'antivirus de Windows avant chaque extraction.</p>
+      <!--fichier windows | Télécharger pour Windows-->
+      <p class="note"><strong>Windows affichera un avertissement.</strong> L'installateur n'est pas signé avec un certificat de signature de code. Vérifiez l'empreinte, puis choisissez « Informations complémentaires » et « Exécuter quand même ».</p>
+    </section>
+
+    <section class="guide" id="macos" aria-labelledby="t-macos">
+      <h2 id="t-macos">macOS <!--statut macos-arm--></h2>
+      <p>Choisissez selon votre Mac : menu Pomme, puis « À propos de ce Mac ».</p>
+      <h3>Puce Apple (M1 et suivantes)</h3>
+      <!--fichier macos-arm | Télécharger pour Mac Apple-->
+      <h3>Processeur Intel</h3>
+      <!--fichier macos-intel | Télécharger pour Mac Intel-->
+      <p class="note">L'application n'est pas notariée par Apple. Au premier lancement, macOS la bloque : ouvrez Réglages Système, « Confidentialité et sécurité », puis « Ouvrir quand même ». Cette version est produite automatiquement ; nous ne l'avons pas essayée sur un Mac.</p>
+    </section>
+
+    <section class="guide" id="linux" aria-labelledby="t-linux">
+      <h2 id="t-linux">Linux <span class="format">64 bits</span> <!--statut linux-appimage--></h2>
+      <h3>AppImage, pour toutes les distributions</h3>
+      <!--fichier linux-appimage | Télécharger l'AppImage-->
+      <h3>Debian, Ubuntu, Mint</h3>
+      <!--fichier linux-deb | Télécharger le paquet .deb-->
+      <h3>Fedora, openSUSE</h3>
+      <!--fichier linux-rpm | Télécharger le paquet .rpm-->
+      <p class="note">Installez ClamAV et son service <code>clamd</code> si vous voulez une analyse antivirus : K. Zip l'utilisera. Ces paquets sont produits automatiquement ; nous ne les avons pas essayés sur chaque distribution.</p>
+    </section>
+
+    <section class="guide" id="android" aria-labelledby="t-android">
+      <h2 id="t-android">Android <span class="format">8 et plus</span> <!--statut android--></h2>
+      <p>L'application ne demande pas l'accès à Internet : Android lui interdit donc toute communication. Vos fichiers extraits arrivent dans Documents, dossier « K. Zip ».</p>
+      <!--fichier android | Télécharger pour Android-->
+      <p class="note">Le fichier s'installe hors du Play Store : Android vous demandera d'autoriser votre navigateur à installer des applications. Retirez l'autorisation ensuite si vous le souhaitez. Certificat de signature, SHA-256 : <code class="hash">{{certificatAndroid}}</code></p>
+    </section>
+
+    <section class="guide" id="iphone" aria-labelledby="t-iphone">
+      <h2 id="t-iphone">iPhone et iPad <span class="status ok">Application web</span></h2>
+      <p>Même moteur, installé depuis Safari. Il fonctionne ensuite sans connexion.</p>
+      <ol class="guide-steps">
+        <li>Ouvrez <a href="/app/">l'application web K. Zip</a> dans Safari.</li>
+        <li>Touchez « Partager », puis « Sur l'écran d'accueil ».</li>
+        <li>Lancez K. Zip depuis son icône et choisissez une archive dans Fichiers.</li>
+      </ol>
+      <p class="note">K. Zip n'est pas sur l'App Store. Le projet Xcode est dans le code source pour les développeurs.</p>
+    </section>
+
+    <section class="guide" id="commande" aria-labelledby="t-commande">
+      <h2 id="t-commande">Ligne de commande <!--statut cli-windows--></h2>
+      <p>Un seul fichier, sans installation, pour vos scripts et vos serveurs. <a href="/developpeurs#commande">Voir les commandes</a>.</p>
+      <h3>Windows</h3>
+      <!--fichier cli-windows | Télécharger kzip pour Windows-->
+      <h3>Linux</h3>
+      <!--fichier cli-linux | Télécharger kzip pour Linux-->
+      <h3>macOS, puce Apple</h3>
+      <!--fichier cli-macos | Télécharger kzip pour macOS-->
+    </section>
+
+    <section class="guide" id="verifier" aria-labelledby="t-verifier">
+      <h2 id="t-verifier">Vérifier un fichier téléchargé</h2>
+      <p>Calculez son empreinte et comparez-la à celle de cette page. Si elle diffère, n'ouvrez pas le fichier et <a href="/securite#signaler">prévenez-nous</a>.</p>
+      <h3>Windows, dans PowerShell</h3>
+      <pre class="code-bloc"><code>Get-FileHash .\fichier -Algorithm SHA256</code></pre>
+      <h3>macOS et Linux</h3>
+      <pre class="code-bloc"><code>shasum -a 256 fichier</code></pre>
+      <p>Les versions précédentes et leurs empreintes sont sur <a href="{{depot}}/releases">la page des publications</a>.</p>
+    </section>
+  </div>
+</main>
