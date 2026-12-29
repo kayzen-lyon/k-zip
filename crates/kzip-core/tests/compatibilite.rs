@@ -7,7 +7,7 @@ use common::*;
 use kzip_core::create::{WriteOptions, ZipMethod, format_from_name};
 use kzip_core::extract::{ExtractOptions, extract};
 use kzip_core::inputs::CreateOptions;
-use kzip_core::{Control, Limits};
+use kzip_core::Control;
 use std::fs;
 use std::path::Path;
 use std::process::Command;
@@ -188,7 +188,7 @@ fn cab_de_windows() {
             .unwrap();
         assert!(done.status.success());
         let archive = open(&path);
-        let data = archive.read_entry(0, None, &guard(Limits::default(), &archive), 1 << 20).unwrap();
+        let data = archive.read_entry(0, None, &guard(kzip_core::Limits::default(), &archive), 1 << 20).unwrap();
         assert_eq!(data, fs::read(&source).unwrap(), "{compress}");
     }
 }

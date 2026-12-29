@@ -2,3 +2,8 @@ packages:
   - app
   - site
   - packages/*
+
+# Outils de fabrication : versions corrigées, en attendant workbox-build.
+overrides:
+  "glob@^11": "^13.0.7"
+  "minimatch@^10": "^11.0.8"

@@ -2,7 +2,7 @@
 
 K. Zip 0.1.0 est sous licence MIT et utilise les bibliothèques ci-dessous, chacune sous sa propre licence. Textes complets : [LICENSES/bibliotheques.txt](LICENSES/bibliotheques.txt), aussi accessibles depuis « À propos ». Fichier produit par `scripts/licences.mjs`.
 
-## Rust (517)
+## Rust (516)
 
 | Bibliothèque | Version | Licence |
 |---|---|---|
@@ -246,7 +246,6 @@ K. Zip 0.1.0 est sous licence MIT et utilise les bibliothèques ci-dessous, chac
 | [libdbus-sys](https://github.com/diwic/dbus-rs) | 0.2.7 | Apache-2.0 OR MIT |
 | [libloading](https://github.com/nagisa/rust_libloading/) | 0.9.1 | ISC |
 | [libredox](https://gitlab.redox-os.org/redox-os/libredox.git) | 0.1.25 | MIT |
-| libzstd-rs-sys | 0.0.1-prerelease.2 | BSD-3-Clause |
 | [link-section](https://github.com/mmastrac/linktime) | 0.19.5 | Apache-2.0 OR MIT |
 | [linux-raw-sys](https://github.com/sunfishcode/linux-raw-sys) | 0.12.1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
 | [litemap](https://github.com/unicode-org/icu4x) | 0.8.3 | Unicode-3.0 |

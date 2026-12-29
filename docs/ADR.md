@@ -23,7 +23,7 @@
 **Pourquoi.** La licence du code UnRAR interdit de s'en servir pour recréer l'algorithme de compression RAR, propriété de son auteur ; elle est incompatible avec la liberté que promet la licence MIT.
 
 ## 6. Zstandard : deux bibliothèques
-**Décision.** `zstd` partout, sauf dans le navigateur où `ruzstd` le remplace.
+**Décision.** `zstd` partout, sauf dans le navigateur où `ruzstd` le remplace. `zstd` embarque la version officielle en C : sa traduction Rust n'est encore qu'une préversion.
 **Prix à payer.** Dans le navigateur, un seul niveau de compression, et pas de création de ZIP en Zstandard.
 
 ## 7. Capacitor et WebAssembly plutôt que le moteur natif sur Android

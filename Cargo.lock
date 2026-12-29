@@ -2635,7 +2635,6 @@ dependencies = [
  "getrandom 0.4.4",
  "globset",
  "hadris-iso",
- "infer",
  "lz4_flex 1.0.1",
  "lzma-rust2 0.27.0",
  "proptest",
@@ -2735,16 +2734,6 @@ version = "0.1.25"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "61ff90caf6077a803a240f62fdbe88645a890bbca49ef8174c3cb0404362171d"
 dependencies = [
- "libc",
-]
-
-[[package]]
-name = "libzstd-rs-sys"
-version = "0.0.1-prerelease.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e3d32cb930247d5359c4229b1a4c9244536a5402c9e9ed86451803450a47b25c"
-dependencies = [
- "cc",
  "libc",
 ]
 
@@ -6005,7 +5994,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2942abde77c8e89708627091e1001f664c8f50e4979ca99d0d30a4ee5f40127"
 dependencies = [
  "cc",
- "libzstd-rs-sys",
  "pkg-config",
 ]
 

@@ -5,7 +5,7 @@
  "name": "kzip-0.1.0",
  "documentNamespace": "https://zip.kayzen-lyon.com/sbom/0.1.0",
  "creationInfo": {
-  "created": "2026-12-29T16:33:25Z",
+  "created": "2026-12-29T17:58:15Z",
   "creators": [
    "Organization: KAYZEN",
    "Tool: scripts/licences.mjs"
@@ -4099,23 +4099,6 @@
      "referenceCategory": "PACKAGE-MANAGER",
      "referenceType": "purl",
      "referenceLocator": "pkg:cargo/libredox@0.1.25"
-    }
-   ]
-  },
-  {
-   "SPDXID": "SPDXRef-a16a4c6ecd793908",
-   "name": "libzstd-rs-sys",
-   "versionInfo": "0.0.1-prerelease.2",
-   "downloadLocation": "NOASSERTION",
-   "filesAnalyzed": false,
-   "licenseConcluded": "NOASSERTION",
-   "licenseDeclared": "BSD-3-Clause",
-   "copyrightText": "NOASSERTION",
-   "externalRefs": [
-    {
-     "referenceCategory": "PACKAGE-MANAGER",
-     "referenceType": "purl",
-     "referenceLocator": "pkg:cargo/libzstd-rs-sys@0.0.1-prerelease.2"
     }
    ]
   },
@@ -10238,11 +10221,6 @@
    "spdxElementId": "SPDXRef-kzip",
    "relationshipType": "DEPENDS_ON",
    "relatedSpdxElement": "SPDXRef-952c61f14eadd053"
-  },
-  {
-   "spdxElementId": "SPDXRef-kzip",
-   "relationshipType": "DEPENDS_ON",
-   "relatedSpdxElement": "SPDXRef-a16a4c6ecd793908"
   },
   {
    "spdxElementId": "SPDXRef-kzip",

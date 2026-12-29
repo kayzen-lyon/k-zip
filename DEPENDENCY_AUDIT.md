@@ -2,7 +2,7 @@
 
 K. Zip 0.1.0. Produit par `scripts/licences.mjs` ; les licences sont bloquées par `cargo deny check`.
 
-- 517 bibliothèques Rust livrées, dont 51 choisies directement ; 13 paquets npm livrés.
+- 516 bibliothèques Rust livrées, dont 51 choisies directement ; 13 paquets npm livrés.
 - Licences à réciprocité : cssparser (MPL-2.0), cssparser-macros (MPL-2.0), dtoa-short (MPL-2.0), option-ext (MPL-2.0), selectors (MPL-2.0). Utilisées sans modification.
 - Aucune licence GPL, LGPL ou UnRAR imposée.
 
@@ -73,9 +73,9 @@ K. Zip 0.1.0. Produit par `scripts/licences.mjs` ; les licences sont bloquées p
 | Unicode-3.0 | 18 |
 | Apache-2.0 | 9 |
 | Unlicense OR MIT | 7 |
-| BSD-3-Clause | 5 |
 | MPL-2.0 | 5 |
 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | 5 |
+| BSD-3-Clause | 4 |
 | CC0-1.0 OR MIT-0 OR Apache-2.0 | 3 |
 | Zlib | 2 |
 | ISC | 2 |
