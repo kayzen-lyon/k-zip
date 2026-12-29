@@ -1,0 +1,46 @@
+/* Boutons de service : navy, pour laisser le terracotta à l'action principale. */
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-navy:hover { background: var(--navy-deep); }
+:root[data-theme='dark'] .btn-navy { background: #dfe6ef; color: #132944; }
+:root[data-theme='dark'] .btn-navy:hover { background: #fff; }
+
+/* Fonctions : une capture à côté de son texte, en alternance. */
+.scene { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.scene + .scene { margin-top: clamp(3.5rem, 8vw, 6rem); }
+.scene:nth-child(even) .scene-image { order: 2; }
+.scene:nth-child(even) { grid-template-columns: 1fr 1.25fr; }
+.scene-image { margin: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); background: var(--card); }
+.scene-image img { width: 100%; height: auto; }
+.scene-texte { display: grid; gap: 0.9rem; justify-items: start; }
+.scene-texte h3 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; }
+.scene-texte p { color: var(--muted); max-width: 46ch; }
+.scene-texte ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
+.scene-texte li { padding-left: 1.6rem; position: relative; }
+.scene-texte li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 0.9rem; height: 3px; border-radius: 2px; background: var(--primary); }
+@media (max-width: 900px) {
+  .scene, .scene:nth-child(even) { grid-template-columns: 1fr; gap: 1.4rem; }
+  .scene:nth-child(even) .scene-image { order: 0; }
+}
+
+/* Un téléchargement par appareil */
+.appareils { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.appareil { display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; padding: 1.6rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); }
+.appareil > svg { color: var(--heading); }
+.appareil h3 { font-size: 1.35rem; margin-top: 0.3rem; }
+.appareil p { color: var(--muted); font-size: 0.97rem; }
+.appareil .btn { margin-top: auto; }
+.appareil .btn small { font: 500 0.85rem/1 var(--body); opacity: 0.85; }
+.appareil p + .btn { margin-top: auto; }
+.appareil-lien { display: inline-flex; align-items: center; min-height: 32px; font-size: 0.92rem; font-weight: 600; color: var(--heading); text-underline-offset: 3px; }
+.price strong.price-texte { font-size: 2rem; line-height: 1.43; }
+.section-head p a { color: var(--heading); font-weight: 600; }
+@media (max-width: 1000px) { .appareils { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .appareils { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; } .appareil .btn { width: 100%; } }
+
+.hash-line { margin-top: 0.8rem; font-size: 0.85rem; color: var(--muted); }
+.formats-table { min-width: 0; }
+.formats-table th, .formats-table td { padding: 0.65rem 1rem; }
+.formats-wrap { max-width: 54rem; margin-inline: auto; }
+.code-bloc { margin: 1rem 0; padding: 1.1rem 1.3rem; border-radius: var(--radius); background: var(--navy-deep); color: #dfe6ef; overflow-x: auto; font: 0.88rem/1.7 ui-monospace, Consolas, monospace; }
+.article .code-bloc code { padding: 0; border: 0; background: none; color: inherit; font-size: inherit; }
+.article .breadcrumb ol, .article .toc { padding-left: 0; }

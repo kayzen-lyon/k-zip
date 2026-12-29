@@ -41,6 +41,13 @@ async function shoot(suffix, viewport, isMobile) {
   await page.getByRole('button', { name: 'Fermer' }).click()
   await page.evaluate(() => scrollTo(0, 0))
   await save('securite')
+  if (!isMobile) {
+    for (const [name, label] of [['parametres', 'Paramètres'], ['automatisation', 'Automatisation']]) {
+      await page.getByRole('navigation').getByText(label, { exact: true }).click()
+      await page.getByRole('heading', { level: 1, name: label }).waitFor()
+      await save(name)
+    }
+  }
   await context.close()
 }
 

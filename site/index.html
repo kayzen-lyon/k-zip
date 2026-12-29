@@ -1,29 +1,54 @@
-<!--page {"title": "K. Zip : archives ZIP, 7z et RAR, gratuit et sans pub", "description": "Ouvrez, créez et vérifiez vos archives ZIP, 7z, RAR et TAR. Gratuit, open source, sans publicité : Windows, macOS, Linux, Android et navigateur.", "path": "/"}-->
+<!--page {"title": "Ouvrir ZIP, 7z et RAR gratuitement avec K. Zip", "description": "Téléchargez K. Zip gratuitement pour Windows, Mac, Linux ou Android : ouvrez, créez et vérifiez vos archives ZIP, 7z et RAR. Sans pub ni compte.", "path": "/"}-->
 <main id="contenu">
-  <section class="hero pile-hero" aria-labelledby="hero-titre">
-    <div class="pile-mur" aria-hidden="true">
-      <div class="pile" data-pile>
-        <div class="couche"></div>
-        <div class="couche"></div>
-        <div class="couche"></div>
-        <div class="couche"><img src="/captures/securite-640.webp" width="640" height="400" alt="" decoding="async" /></div>
-        <div class="couche"><img src="/captures/accueil-640.webp" width="640" height="400" alt="" decoding="async" fetchpriority="high" /></div>
+  <section class="hero mur-hero" aria-labelledby="hero-titre">
+    <div class="mur" aria-hidden="true">
+      <div class="mur-scene" data-mur></div>
+      <div class="constat">
+        <p class="constat-fichier"><svg width="20" height="20" aria-hidden="true"><use href="#i-file" /></svg>facture-urgente.zip</p>
+        <p class="constat-verdict"><svg width="30" height="30" aria-hidden="true"><use href="#i-alert" /></svg><span><strong>Suspect</strong>Lisez le détail avant d'extraire.</span></p>
+        <ul>
+          <li><b>Danger</b><span>Double extension trompeuse<code>facture.pdf.exe</code></span></li>
+          <li><b>Danger</b><span>Chemin qui sort du dossier<code>../../demarrage/lance.bat</code></span></li>
+        </ul>
       </div>
     </div>
     <div class="container">
-      <div class="pile-copy">
-        <h1 id="hero-titre">Vos archives, ouvertes <span class="accent">sans mauvaise surprise.</span></h1>
-        <p class="lead">K. Zip compresse, extrait et vérifie vos fichiers ZIP, 7z, RAR et 20 autres formats. Chaque archive est contrôlée avant toute écriture sur votre disque. Gratuit, sans publicité, et rien ne quitte votre appareil.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="/telecharger" data-system><span>Télécharger gratuitement</span> <svg width="18" height="18" aria-hidden="true"><use href="#i-download" /></svg></a>
-          <a class="btn btn-outline" href="#essayer">Essayer dans cette page</a>
+      <div class="mur-copy">
+        <a class="announce" href="#telecharger"><span class="announce-tag">Nouveau</span>Version {{version}} pour Windows, Mac, Linux et Android <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+        <h1 id="hero-titre">Ouvrez vos ZIP, 7z et RAR. <span class="accent">Gratuit, sans publicité.</span></h1>
+        <p class="lead">K. Zip ouvre 23 formats, crée vos archives et vous prévient si l'une d'elles cache un piège. Sans compte, et rien ne quitte votre appareil.</p>
+        <div class="quai" data-quai>
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-grand" href="{{lien:windows}}" data-system><svg width="24" height="24" aria-hidden="true"><use href="#i-download" /></svg><span><span data-libelle>Télécharger pour Windows</span><small data-detail>Gratuit · {{taille:windows}} · Windows 10 et 11</small></span></a>
+            <a class="btn btn-outline btn-grand" href="/app/">Utiliser en ligne</a>
+          </div>
+          <p class="quai-aide" role="status" data-quai-aide hidden></p>
+          <ul class="systemes" aria-label="Télécharger pour un autre appareil">
+            <li><a href="{{lien:windows}}" data-os="windows" data-detail="Gratuit · {{taille:windows}} · Windows 10 et 11"><svg width="20" height="20" aria-hidden="true"><use href="#i-windows" /></svg>Windows</a></li>
+            <li><a href="/telecharger#macos" data-os="mac" data-detail="Gratuit · Puce Apple ou Intel"><svg width="20" height="20" aria-hidden="true"><use href="#i-apple" /></svg>Mac</a></li>
+            <li><a href="/telecharger#linux" data-os="linux" data-detail="Gratuit · AppImage, .deb ou .rpm"><svg width="20" height="20" aria-hidden="true"><use href="#i-linux" /></svg>Linux</a></li>
+            <li><a href="{{lien:android}}" data-os="android" data-detail="Gratuit · {{taille:android}} · Android 8 et plus"><svg width="20" height="20" aria-hidden="true"><use href="#i-android" /></svg>Android</a></li>
+            <li><a href="/telecharger#iphone" data-os="iphone" data-detail="Gratuit · Depuis Safari, sans App Store"><svg width="20" height="20" aria-hidden="true"><use href="#i-mobile" /></svg>iPhone</a></li>
+          </ul>
         </div>
-        <ul class="chips" aria-label="Points clés">
-          <li class="chip"><svg width="16" height="16" aria-hidden="true"><use href="#i-shield" /></svg>Extraction contrôlée</li>
-          <li class="chip"><svg width="16" height="16" aria-hidden="true"><use href="#i-lock" /></svg>Chiffrement AES-256</li>
-          <li class="chip"><svg width="16" height="16" aria-hidden="true"><use href="#i-code" /></svg>Licence MIT</li>
-        </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="telecharger" aria-labelledby="telecharger-titre">
+    <div class="container">
+      <div class="section-head center">
+        <h2 id="telecharger-titre">Téléchargez K. Zip <span class="accent">pour votre appareil.</span></h2>
+        <p>Toutes les fonctions sont gratuites, partout. Chaque fichier a son empreinte de contrôle sur <a href="/telecharger">la page de téléchargement</a>.</p>
+      </div>
+      <ul class="appareils">
+        <li class="appareil"><svg width="30" height="30" aria-hidden="true"><use href="#i-windows" /></svg><h3>Windows</h3><p>Windows 10 et 11, 64 bits. Avec le clic droit et votre antivirus.</p><a class="btn btn-navy" href="{{lien:windows}}">Télécharger <small>{{taille:windows}}</small></a><a class="appareil-lien" href="/telecharger#windows">Aide à l'installation</a></li>
+        <li class="appareil"><svg width="30" height="30" aria-hidden="true"><use href="#i-apple" /></svg><h3>Mac</h3><p>Puce Apple, M1 et suivantes. Une version existe pour les Mac Intel.</p><a class="btn btn-navy" href="{{lien:macos-arm}}">Mac Apple <small>{{taille:macos-arm}}</small></a><a class="appareil-lien" href="{{lien:macos-intel}}">Mac Intel, {{taille:macos-intel}}</a></li>
+        <li class="appareil"><svg width="30" height="30" aria-hidden="true"><use href="#i-linux" /></svg><h3>Linux</h3><p>AppImage pour toutes les distributions 64 bits.</p><a class="btn btn-navy" href="{{lien:linux-appimage}}">AppImage <small>{{taille:linux-appimage}}</small></a><a class="appareil-lien" href="/telecharger#linux">Paquets .deb et .rpm</a></li>
+        <li class="appareil"><svg width="30" height="30" aria-hidden="true"><use href="#i-android" /></svg><h3>Android</h3><p>Android 8 et plus. L'application n'a pas accès à Internet.</p><a class="btn btn-navy" href="{{lien:android}}">Télécharger <small>{{taille:android}}</small></a><a class="appareil-lien" href="/telecharger#android">Aide à l'installation</a></li>
+        <li class="appareil"><svg width="30" height="30" aria-hidden="true"><use href="#i-mobile" /></svg><h3>iPhone et iPad</h3><p>Depuis Safari, à placer sur l'écran d'accueil. Pas d'App Store.</p><a class="btn btn-navy" href="/telecharger#iphone">Voir comment faire</a></li>
+        <li class="appareil"><svg width="30" height="30" aria-hidden="true"><use href="#i-globe" /></svg><h3>Navigateur</h3><p>Rien à installer. Vos fichiers ne sont pas envoyés.</p><a class="btn btn-navy" href="/app/">Ouvrir K. Zip</a></li>
+      </ul>
     </div>
   </section>
 
@@ -115,19 +140,12 @@
     </div>
   </section>
 
-  <section class="section" id="plateformes" aria-labelledby="plateformes-titre">
+  <section class="price-band" aria-labelledby="prix-titre">
     <div class="container">
-      <div class="section-head">
-        <h2 id="plateformes-titre">Le même moteur, <span class="accent">sur tous vos appareils.</span></h2>
-        <p>Un seul cœur écrit en Rust. Le statut de chaque version est affiché tel qu'il est aujourd'hui.</p>
-      </div>
-      <div class="appareils">
-        <a class="appareil" href="/telecharger#windows"><!--statut windows--><strong>Windows</strong><span>Windows 10 et 11, avec le clic droit</span></a>
-        <a class="appareil" href="/telecharger#macos"><!--statut macos-arm--><strong>macOS</strong><span>Puces Apple et Intel</span></a>
-        <a class="appareil" href="/telecharger#linux"><!--statut linux-appimage--><strong>Linux</strong><span>AppImage, .deb et .rpm</span></a>
-        <a class="appareil" href="/telecharger#android"><!--statut android--><strong>Android</strong><span>APK signé, sans accès à Internet</span></a>
-        <a class="appareil" href="/telecharger#iphone"><span class="status ok">Application web</span><strong>iPhone et iPad</strong><span>Depuis Safari, sur l'écran d'accueil</span></a>
-        <a class="appareil" href="/app/"><span class="status ok">Disponible</span><strong>Navigateur</strong><span>Rien à installer, fonctionne hors ligne</span></a>
+      <div class="price-card reveal">
+        <div><h2 id="prix-titre">Après l'essai, WinRAR et WinZip se paient. <span class="accent">Pas K. Zip.</span></h2></div>
+        <div class="price"><small>WinRAR et WinZip</small><strong class="price-texte">Payants</strong><small>après 40 et 21 jours d'essai</small></div>
+        <div class="price ours"><small>K. Zip</small><strong>0 €</strong><small>toutes les fonctions, sans date de fin</small></div>
       </div>
     </div>
   </section>
@@ -198,7 +216,7 @@
         <h2 id="cta-titre">La prochaine pièce jointe, ouvrez-la avec K. Zip.</h2>
         <p>Quelques mégaoctets, aucune inscription. Et si vous ne voulez rien installer, la version navigateur fait le travail.</p>
         <div class="hero-ctas">
-          <a class="btn btn-light" href="/telecharger" data-system><span>Télécharger gratuitement</span></a>
+          <a class="btn btn-light" href="{{lien:windows}}" data-system><svg width="18" height="18" aria-hidden="true"><use href="#i-download" /></svg><span data-libelle>Télécharger pour Windows</span></a>
           <a class="btn btn-outline" href="/app/">Ouvrir dans le navigateur</a>
         </div>
       </div>

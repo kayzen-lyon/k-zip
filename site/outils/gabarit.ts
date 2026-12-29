@@ -36,6 +36,14 @@ function download(key: string, label: string): string {
 <p class="hash-line">SHA-256 <code class="hash">${file.sha256}</code></p>`
 }
 
+/** `{{lien:windows}}` et `{{taille:windows}}` : fichier publié. La construction échoue s'il manque. */
+function published(kind: string, key: string): string {
+  const { version, fichiers } = releases()
+  const file = fichiers[key]
+  if (!file) throw new Error(`[gabarit] fichier non publié : ${key}`)
+  return kind === 'lien' ? `${REPO}/releases/download/v${version}/${file.nom}` : mega(file.octets)
+}
+
 /** Les exemples affichés sont des fichiers compilés avec le projet : ils ne peuvent pas se périmer. */
 const EXAMPLES: Record<string, string> = { rust: 'crates/kzip-core/examples/extraire.rs', typescript: 'packages/sdk/exemple.ts' }
 function example(key: string): string {
@@ -55,6 +63,7 @@ function fill(html: string): string {
     .replace(/<!--exemple\s+([\w-]+)-->/g, (_m, key: string) => example(key))
     .replace(/<!--statut\s+([\w-]+)-->/g, (_m, key: string) =>
       fichiers[key] ? '<span class="status ok">Disponible</span>' : '<span class="status soon">En préparation</span>')
+    .replace(/\{\{(lien|taille):([\w-]+)\}\}/g, (_m, kind: string, key: string) => published(kind, key))
     .replace(/\{\{(\w+)\}\}/g, (_m, key: string) => {
       const value = values[key]
       if (value === undefined) throw new Error(`[gabarit] variable inconnue : ${key}`)
@@ -84,6 +93,7 @@ export function dress(html: string, file: string): string {
       '@type': 'SoftwareApplication', '@id': `${SITE}/#logiciel`, name: 'K. Zip', alternateName: 'K. Zip by KAYZEN', url: SITE, softwareVersion: releases().version,
       applicationCategory: 'UtilitiesApplication', operatingSystem: 'Windows, macOS, Linux, Android, navigateur web', license: 'https://opensource.org/license/mit',
       offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' }, publisher: { '@id': publisher['@id'] }, image: `${SITE}/icon-512.png`,
+      downloadUrl: `${SITE}/telecharger`, screenshot: `${SITE}/captures/securite-1280.webp`,
     })
   } else {
     graph.push({ '@type': 'BreadcrumbList', itemListElement: [
@@ -119,7 +129,7 @@ export function dress(html: string, file: string): string {
     <meta property="og:image" content="${SITE}/partage.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="K. Zip by KAYZEN : une pile de fenêtres qui se compresse" />
+    <meta property="og:image:alt" content="K. Zip by KAYZEN : ouvrez vos ZIP, 7z et RAR, gratuitement" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
   </head>

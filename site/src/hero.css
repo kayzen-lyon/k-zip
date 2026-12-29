@@ -1,0 +1,75 @@
+/* Premier écran, d'après Sésame : texte et téléchargement à gauche, mur de captures à droite, coupé en biais. */
+.mur-hero { position: relative; overflow: hidden; display: grid; align-items: center; min-height: min(calc(100svh - 112px), 50rem); padding-block: clamp(2rem, 4vw, 3.5rem); }
+.mur-hero .container { display: block; position: relative; }
+.mur-copy { max-width: min(38rem, 47%); }
+.mur-copy h1 { font-size: clamp(2.25rem, 1.3rem + 2.9vw, 3.75rem); margin-top: 1.25rem; text-wrap: balance; }
+.mur-copy .lead { margin-top: 1.1rem; }
+.mur-copy .hero-ctas { margin: 1.75rem 0 1.1rem; }
+
+.mur { position: absolute; inset: 0 0 0 50%; clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); background: var(--navy-deep); overflow: hidden; }
+.mur-scene { position: absolute; left: 50%; top: 50%; width: 2100px; height: 2100px; translate: -50% -50%; }
+.mur-grille { display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; width: 100%; height: 100%; transform: rotateX(55deg) rotateZ(-45deg); }
+.mur-colonne { display: flex; flex-direction: column; gap: 26px; animation: mur-derive 16s ease-in-out infinite alternate; will-change: transform; }
+.mur-colonne:nth-child(even) { animation-duration: 21s; animation-direction: alternate-reverse; }
+.mur-colonne img { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 14px; }
+@keyframes mur-derive { from { transform: translateY(-70px); } to { transform: translateY(140px); } }
+
+/* Le résultat d'analyse, tel que l'application l'affiche pour l'archive d'essai. */
+.constat { position: absolute; right: clamp(1.5rem, 4vw, 4.5rem); bottom: clamp(1.5rem, 5vh, 3.5rem); width: min(25rem, 66%); padding: 1.25rem; border-radius: 1.25rem; background: #fff; color: #1f2937; box-shadow: 0 30px 70px -12px rgb(6 14 28 / 0.7); }
+.constat p { margin: 0; }
+.constat-fichier { display: flex; align-items: center; gap: 0.5rem; font: 600 0.95rem/1.3 var(--display); color: #1f3b61; }
+.constat-verdict { display: flex; align-items: center; gap: 0.85rem; margin-top: 0.85rem !important; padding: 0.85rem 1rem; border-radius: 0.9rem; background: #fbf3ea; color: #a54c09; }
+.constat-verdict svg { flex: none; }
+.constat-verdict span { font-size: 0.9rem; line-height: 1.4; color: #1f2937; }
+.constat-verdict strong { display: block; font: 800 1.45rem/1.15 var(--display); color: #a54c09; }
+.constat ul { list-style: none; margin: 0.4rem 0 0; padding: 0; }
+.constat li { display: flex; gap: 0.9rem; padding: 0.7rem 0.2rem; font-size: 0.92rem; font-weight: 600; line-height: 1.4; }
+.constat li + li { border-top: 1px solid #e0e5eb; }
+.constat li b { flex: none; font: 700 0.85rem/1.5 var(--display); color: #b81e1e; }
+.constat code { display: block; font: 500 0.82rem/1.5 ui-monospace, Consolas, monospace; color: #586474; }
+
+/* Le quai : le bouton de téléchargement, son poids, et les autres appareils. */
+.btn-grand { min-height: 64px; padding: 0.7rem 1.7rem; font-size: 1.08rem; }
+.btn-grand small { display: block; font: 500 0.8rem/1.35 var(--body); }
+.btn-grand > span { text-align: left; line-height: 1.25; }
+.btn-grand.btn-primary { gap: 0.9rem; font-weight: 700; }
+.btn-primary:hover svg[aria-hidden] { transform: translateY(2px); }
+.systemes { display: flex; flex-wrap: wrap; gap: 0.15rem 0.35rem; margin: 0 0 0 -0.7rem; padding: 0; list-style: none; }
+.systemes a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0 0.7rem; border-radius: 999px; font: 600 0.93rem/1 var(--display); color: var(--heading); text-decoration: none; transition: background 0.2s; }
+.systemes a:hover { background: color-mix(in srgb, var(--heading) 8%, transparent); }
+.quai-aide { margin: 0 0 0.8rem; padding: 0.8rem 1rem; border-radius: var(--radius); background: color-mix(in srgb, var(--success) 10%, var(--card)); font-size: 0.95rem; }
+.quai-aide a { font-weight: 700; color: var(--heading); }
+
+/* Bouton toujours visible : dans l'en-tête à toutes les tailles, puis en bas d'écran sur téléphone. */
+.header-actions .header-cta { display: inline-flex; }
+.barre { display: none; }
+@media (max-width: 1240px) { .nav .nav-cta { display: none; } }
+@media (max-width: 760px) {
+  .barre:not([hidden]) { position: fixed; inset: auto 0 0; z-index: 45; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--border); box-shadow: 0 -8px 24px rgb(15 30 55 / 0.1); }
+  .barre p { display: grid; line-height: 1.3; font-size: 0.82rem; color: var(--muted); }
+  .barre strong { font: 800 1.05rem/1.2 var(--display); color: var(--heading); }
+  .barre .btn { min-height: 48px; padding-inline: 1.3rem; }
+  :root.barre-visible .a11y, :root.barre-visible .to-top { bottom: 5.6rem; }
+}
+@media (max-width: 480px) {
+  .header .header-cta { padding: 0.5rem 0.95rem; min-height: 44px; }
+  .header .header-cta svg { display: none; }
+}
+@media (max-width: 380px) { .header [data-theme-toggle] { display: none; } }
+
+@media (max-width: 900px) {
+  .mur-hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding-block: 1.5rem 0; }
+  .mur-copy { max-width: none; }
+  .mur { order: 2; position: relative; inset: auto; height: 26rem; margin-top: 1.75rem; clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%); }
+  .mur-scene { width: 1500px; height: 1500px; }
+  .constat { right: 50%; translate: 50% 0; bottom: 1.5rem; width: min(24rem, 100% - 2.5rem); }
+}
+@media (max-width: 560px) {
+  .mur-copy .hero-ctas { margin-top: 1.4rem; gap: 0.7rem; }
+  .btn-grand { width: 100%; }
+  .btn-grand.btn-outline { min-height: 52px; }
+  .systemes { justify-content: space-between; margin-inline: -0.5rem; flex-wrap: nowrap; }
+  .systemes a { flex-direction: column; gap: 0.3rem; justify-content: center; min-height: 56px; padding: 0 0.5rem; font-size: 0.8rem; }
+}
+
+.price-band { padding-top: 4rem; }

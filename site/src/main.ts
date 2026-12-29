@@ -3,12 +3,14 @@ import './site.css'
 import './pages.css'
 import './legal.css'
 import './gabarit.css'
-import './pile.css'
+import './hero.css'
+import './accueil.css'
 import './essai.css'
 import { initA11y, initMega, initProgress, initSmartHeader } from './gabarit.ts'
 import { initActiveSection, initBackToTop, initCurrentPage, initHeaderScroll, initMobileMenu } from './nav.ts'
-import { initPile } from './pile.ts'
+import { initWall } from './mur.ts'
 import { initScrollableRegions } from './tables.ts'
+import { initDownloads } from './telecharger.ts'
 
 const root = document.documentElement
 const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')
@@ -35,18 +37,8 @@ initCurrentPage()
 initActiveSection()
 initBackToTop()
 initScrollableRegions()
-initPile()
-
-/** Le bouton principal nomme le système du visiteur. L'information reste dans la page. */
-const agent = navigator.userAgent
-const system = /android/i.test(agent) ? ['Android', 'android'] : /iphone|ipad/i.test(agent) ? ['iPhone', 'iphone'] : /windows/i.test(agent) ? ['Windows', 'windows']
-  : /mac os/i.test(agent) ? ['macOS', 'macos'] : /linux/i.test(agent) ? ['Linux', 'linux'] : null
-document.querySelectorAll<HTMLAnchorElement>('[data-system]').forEach((link) => {
-  if (!system) return
-  link.href = `/telecharger#${system[1]}`
-  const label = link.querySelector('span')
-  if (label) label.textContent = `Télécharger pour ${system[0]}`
-})
+initWall()
+initDownloads()
 
 const demo = document.querySelector<HTMLElement>('[data-essai]')
 if (demo) void import('./essai.ts').then((m) => m.initEssai(demo))
