@@ -1,0 +1,30 @@
+[package]
+name = "kzip-cli"
+description = "K. Zip en ligne de commande."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "kzip"
+path = "src/main.rs"
+
+[dependencies]
+kzip-core = { workspace = true, features = ["native"] }
+kzip-security = { workspace = true, features = ["native"] }
+kzip-api = { path = "../kzip-api", version = "0.1.0" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+clap = { version = "4.6", features = ["derive", "env"] }
+rpassword = "7"
+ctrlc = "3"
+
+[dev-dependencies]
+tempfile = { workspace = true }

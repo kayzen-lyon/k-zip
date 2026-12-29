@@ -1,0 +1,17 @@
+{
+  "name": "k-zip",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "packageManager": "pnpm@11.1.0",
+  "scripts": {
+    "wasm": "node scripts/wasm.mjs",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "app": "pnpm --filter @kzip/app dev",
+    "bureau": "pnpm --filter @kzip/app tauri dev",
+    "site": "pnpm --filter @kzip/site dev",
+    "site:construire": "pnpm --filter @kzip/app build:web && pnpm --filter @kzip/site build",
+    "site:publier": "pnpm site:construire && pnpm --filter @kzip/site deploy:cloudflare"
+  }
+}

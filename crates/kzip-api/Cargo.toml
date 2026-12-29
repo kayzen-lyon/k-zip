@@ -1,0 +1,29 @@
+[package]
+name = "kzip-api"
+description = "Service local de K. Zip : inspection, analyse et extraction en HTTP, sur cette machine seulement."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+kzip-core = { workspace = true, features = ["native"] }
+kzip-security = { workspace = true, features = ["native"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "fs", "io-util", "sync", "signal", "macros"] }
+futures-util = { version = "0.3", default-features = false }
+getrandom = "0.4"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["time"] }
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"

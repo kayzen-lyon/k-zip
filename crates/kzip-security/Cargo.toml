@@ -1,0 +1,29 @@
+[package]
+name = "kzip-security"
+description = "Analyse de sécurité de K. Zip : structure, contenu et branchement d'antivirus."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = ["native"]
+# Antivirus du système et contrôle avant extraction. À couper pour WebAssembly.
+native = ["kzip-core/native"]
+
+[dependencies]
+kzip-core = { workspace = true }
+serde = { workspace = true }
+infer = { version = "0.22", default-features = false, features = ["std"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_Antimalware"] }
+
+[dev-dependencies]
+tempfile = { workspace = true }

@@ -1,0 +1,29 @@
+/target
+node_modules
+dist
+dist-*
+packages/moteur/pkg
+*.log
+.wrangler
+.DS_Store
+# Secrets : jamais versionnés
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
+*.jks
+*.keystore
+keystore.properties
+# Mobile : fichiers régénérables
+app/android/app/build
+app/android/.gradle
+app/android/build
+app/android/local.properties
+app/android/app/src/main/assets/public
+app/ios/App/App/public
+app/ios/App/Pods
+app/src-tauri/gen
+fuzz/target
+fuzz/corpus
+fuzz/artifacts
