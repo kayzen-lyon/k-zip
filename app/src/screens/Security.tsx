@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useT } from '../i18n/index.ts'
-import { runJob } from '../state/jobs.ts'
-import { session } from '../state/session.ts'
-import { limitsOf, settings } from '../state/settings.ts'
+import { scanArchive, session } from '../state/session.ts'
 import { Button, Findings, PageHead, type ScreenProps, VerdictCard } from '../ui/parts.tsx'
 import { NoArchive, pickAndLoad } from './NoArchive.tsx'
 
@@ -16,19 +14,6 @@ export function Security({ backend }: ScreenProps) {
   useEffect(() => {
     void backend.scanners().then(setScanners, () => setScanners([]))
   }, [backend])
-
-  function scan() {
-    if (!archive) return
-    const { ref, password } = archive
-    void runJob(
-      { key: 'job.scan', params: { name: ref.name } },
-      (job) => backend.scan(job, ref, password, limitsOf(settings.get())),
-      (r) => ({ text: { key: `verdict.${r.verdict}` } }),
-    ).then(
-      (found) => session.set((s) => (s.archive?.ref.id === ref.id ? { archive: { ...s.archive, report: found } } : {})),
-      () => undefined,
-    )
-  }
 
   const names = scanners?.join(', ')
   return (
@@ -45,7 +30,7 @@ export function Security({ backend }: ScreenProps) {
       {ready && (
         <div className="bar">
           <strong className="path grow">{archive.ref.name}</strong>
-          <Button look="primary" icon="security" onClick={scan}>{t('security.go')}</Button>
+          <Button look="primary" icon="security" onClick={() => void scanArchive(backend)}>{t('security.go')}</Button>
         </div>
       )}
       {report && (

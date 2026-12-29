@@ -11,7 +11,7 @@ jobs:
       matrix:
         include:
           - { os: ubuntu-22.04, cible: x86_64-unknown-linux-gnu, paquets: "deb,rpm,appimage", nom: linux }
-          - { os: macos-15, cible: aarch64-apple-darwin, paquets: dmg, nom: macos-arm }
+          - { os: macos-15-intel, cible: aarch64-apple-darwin, paquets: dmg, nom: macos-arm }
           - { os: macos-15-intel, cible: x86_64-apple-darwin, paquets: dmg, nom: macos-intel }
           - { os: windows-2025, cible: x86_64-pc-windows-msvc, paquets: nsis, nom: windows }
     runs-on: ${{ matrix.os }}

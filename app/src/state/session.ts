@@ -1,5 +1,6 @@
 import type { ArchiveRef, Backend, InputRef, Inspection, Launch, ScanReport } from '../engine/backend.ts'
 import { EngineError } from '../engine/backend.ts'
+import { runJob } from './jobs.ts'
 import { limitsOf, settings } from './settings.ts'
 import { createStore } from './store.ts'
 
@@ -95,6 +96,19 @@ export function looksLikeArchive({ name, directory }: InputRef): boolean {
   return !directory && /\.(zip|7z|rar|tar|t?gz|t?bz2|t?xz|t?zst|lz4|br|lzma|cab|iso|ar|deb|cpio|rpm|lha|lzh|jar|apk|epub|001)$/i.test(name)
 }
 
+/** Analyse l'archive ouverte ; le suivi des travaux annonce déjà les erreurs. */
+export async function scanArchive(backend: Backend): Promise<void> {
+  const { archive } = session.get()
+  if (!archive?.inspection) return
+  const { ref, password } = archive
+  const report = await runJob(
+    { key: 'job.scan', params: { name: ref.name } },
+    (job) => backend.scan(job, ref, password, limitsOf(settings.get())),
+    (r) => ({ text: { key: `verdict.${r.verdict}` } }),
+  ).catch(() => null)
+  session.set((s) => (report && s.archive?.ref.id === ref.id ? { archive: { ...s.archive, report } } : {}))
+}
+
 const ROUTE_OF: Record<Launch['action'], Route> = {
   open: 'explorer', extract: 'extract', scan: 'security', compress: 'compress',
 }
@@ -105,7 +119,7 @@ export function receive(backend: Backend, { action, items }: Launch): void {
   if (!first) return
   if (action !== 'compress' && items.length === 1 && (action !== 'open' || looksLikeArchive(first))) {
     go(ROUTE_OF[action])
-    void load(backend, backend.asArchive(first))
+    void load(backend, backend.asArchive(first)).then(() => (action === 'scan' ? scanArchive(backend) : undefined))
     return
   }
   session.set((s) => ({ route: 'compress', error: null, inputs: [...s.inputs, ...items] }))
