@@ -1,10 +1,12 @@
 openapi: 3.1.0
 info:
   title: Service local de K. Zip
-  version: 0.1.0
+  version: 0.1.1
   license: { name: MIT, identifier: MIT }
   description: >
-    Lancé par `kzip serve`. N'écoute que sur 127.0.0.1. Toute requête portant l'en-tête Origin est refusée :
+    Lancé par `kzip serve`, ou par l'application installée avec `--service` : le jeton est alors lu sur la première
+    ligne de l'entrée standard, l'adresse est écrite sur la sortie standard, et le service s'arrête quand l'entrée se
+    ferme. N'écoute que sur 127.0.0.1. Toute requête portant l'en-tête Origin est refusée :
     le service n'est pas destiné aux pages web. Les plafonds serrés s'appliquent.
 servers: [{ url: "http://127.0.0.1:7319/api/v1" }]
 security: [{ jeton: [] }]

@@ -5,7 +5,7 @@ members = ["crates/*", "app/src-tauri"]
 default-members = ["crates/*"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.95"
 license = "MIT"
@@ -14,8 +14,8 @@ repository = "https://github.com/kayzen-lyon/k-zip"
 homepage = "https://zip.kayzen-lyon.com"
 
 [workspace.dependencies]
-kzip-core = { path = "crates/kzip-core", version = "0.1.0", default-features = false }
-kzip-security = { path = "crates/kzip-security", version = "0.1.0", default-features = false }
+kzip-core = { path = "crates/kzip-core", version = "0.1.1", default-features = false }
+kzip-security = { path = "crates/kzip-security", version = "0.1.1", default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"

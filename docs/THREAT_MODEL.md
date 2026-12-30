@@ -18,6 +18,7 @@ L'auteur d'une archive reçue par e-mail ou téléchargée. Il choisit chaque oc
 | Programme déguisé | Extension double, sens de lecture inversé, type réel comparé | `analyse.rs` |
 | Marque « venu d'Internet » perdue | Recopiée à l'extraction, la conversion, la modification et la réparation | voir `motw.rs` |
 | Page web qui parle au service local | 127.0.0.1, `Host` vérifié, `Origin` refusé, jeton de 256 bits | `kzip-api/tests/api.rs` |
+| Logiciel tiers qui oublie le service, ou jeton lu dans la liste des programmes | Mode `--service` : jeton par l'entrée standard, port au hasard, arrêt dès que l'appelant disparaît, extraction désactivée | `app/src-tauri/src/service.rs` |
 | Faux service antivirus | Aucune adresse dans un dossier ouvert à tous (`/tmp`) | relecture |
 
 ## Risques acceptés

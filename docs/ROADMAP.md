@@ -13,7 +13,7 @@ Voir [PRD](PRD.md#périmètre-de-la-version-01).
 - **Critère** : aucun ticket « perte de données » ouvert.
 
 ## 0.3 : intégrer
-- Pièces jointes d'Em@il by KAYZEN contrôlées par le service local (travail dans le dépôt d'Em@il).
+- Pièces jointes d'Em@il by KAYZEN contrôlées par le service local : écrit et essayé sous Windows (0.1.1) ; macOS et Linux restent à faire.
 - Publication de `kzip-core` sur crates.io et du client sur npm.
 - WinGet, Homebrew, Flathub.
 - **Critère** : une intégration réelle tient un mois sans incident.

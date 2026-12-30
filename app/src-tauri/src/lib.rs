@@ -2,6 +2,7 @@
 
 mod commands;
 mod launch;
+mod service;
 mod state;
 
 use launch::Launch;
@@ -9,6 +10,14 @@ use state::App;
 use tauri::{Emitter, Manager};
 
 pub fn run() {
+    // Avant toute fenêtre : ce mode n'en ouvre aucune et ne rejoint pas celle déjà ouverte.
+    if std::env::args_os().nth(1).is_some_and(|a| a == service::OPTION) {
+        if let Err(error) = service::run(std::io::stdin().lock(), std::io::stdout().lock()) {
+            eprintln!("Service K. Zip : {error}");
+            std::process::exit(1);
+        }
+        return;
+    }
     let mut builder = tauri::Builder::default();
     // Doit être déclaré en premier : une seconde ouverture rejoint la fenêtre en place.
     builder = builder.plugin(tauri_plugin_single_instance::init(|app, args, _folder| {
