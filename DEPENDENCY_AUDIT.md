@@ -1,6 +1,6 @@
 # Audit des dépendances
 
-K. Zip 0.1.0. Produit par `scripts/licences.mjs` ; les licences sont bloquées par `cargo deny check`.
+K. Zip 0.1.1. Produit par `scripts/licences.mjs` ; les licences sont bloquées par `cargo deny check`.
 
 - 516 bibliothèques Rust livrées, dont 51 choisies directement ; 13 paquets npm livrés.
 - Licences à réciprocité : cssparser (MPL-2.0), cssparser-macros (MPL-2.0), dtoa-short (MPL-2.0), option-ext (MPL-2.0), selectors (MPL-2.0). Utilisées sans modification.

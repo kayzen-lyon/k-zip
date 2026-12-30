@@ -1,58 +1,58 @@
 {
-  "version": "0.1.0",
-  "date": "2026-12-29",
+  "version": "0.1.1",
+  "date": "2026-12-30",
   "depot": "https://github.com/kayzen-lyon/k-zip",
   "certificatAndroid": "1A:C5:82:BA:06:D3:44:35:91:80:B1:5D:4A:13:3D:A4:38:39:A6:F2:60:26:1A:7B:D9:D5:4D:5A:AD:50:4E:C2",
   "fichiers": {
     "cli-windows": {
-      "nom": "kzip-cli-0.1.0-windows-x64.exe",
-      "octets": 11540480,
-      "sha256": "f5506d0210de1348e6c747be2565d0a6547203d8593cbc524b85dd0b98f1544a"
+      "nom": "kzip-cli-0.1.1-windows-x64.exe",
+      "octets": 11556352,
+      "sha256": "ad6d15a1d3c48460f4870ed660cef8694edff8d5d000887f6bb88add1698a83a"
     },
     "cli-linux": {
-      "nom": "kzip-cli-0.1.0-linux-x64.tar.gz",
-      "octets": 4748266,
-      "sha256": "63da9d6a656f0c837605b81211288507048374a514a7a17bf95fac1f3bb2cd9f"
+      "nom": "kzip-cli-0.1.1-linux-x64.tar.gz",
+      "octets": 4754668,
+      "sha256": "57ef2d4a703d9830e4f3383c491c0f36503b0e8b32363688021ae63775bcb6e3"
     },
     "cli-macos": {
-      "nom": "kzip-cli-0.1.0-macos-arm64.tar.gz",
-      "octets": 4191553,
-      "sha256": "1dd01481ae27e10b4c45456d451d35a8b129fd340a9c60c08cc6a8a66ef301b9"
+      "nom": "kzip-cli-0.1.1-macos-arm64.tar.gz",
+      "octets": 4197804,
+      "sha256": "829e16587ee8688831addc1c6126f35769699ef973c44d9ae092764116c7cee9"
     },
     "windows": {
-      "nom": "KZip-0.1.0-windows-x64.exe",
-      "octets": 5828627,
-      "sha256": "b791bab965f6477f71ded506a5dde76a012088a6e1ac9ac41654b1b9c9df15c7"
+      "nom": "KZip-0.1.1-windows-x64.exe",
+      "octets": 5855373,
+      "sha256": "38f85b784facba0d11215cf6487fe2fa3f733e346c6b3fa4a5be6d897c687f3d"
     },
     "macos-arm": {
-      "nom": "KZip-0.1.0-macos-arm64.dmg",
-      "octets": 9261196,
-      "sha256": "f6050cfea796cf408575c3384983bd92adaa064aa11803155c024aa1ad09c5ff"
+      "nom": "KZip-0.1.1-macos-arm64.dmg",
+      "octets": 9275245,
+      "sha256": "bcaa158b0b8ed94b74ca1ead00e9a09ebf539e7353a00f0656f0095ef4b6b97f"
     },
     "macos-intel": {
-      "nom": "KZip-0.1.0-macos-x64.dmg",
-      "octets": 9786866,
-      "sha256": "5b81cef1ba538c00845db12439bae0bb34df9bad63cf21db8cb22a45571cbd58"
+      "nom": "KZip-0.1.1-macos-x64.dmg",
+      "octets": 9798934,
+      "sha256": "03bd3bbf9520dd39b6e354df8860f40f2d22e4c00a38abf261d1d902cbabfcfa"
     },
     "linux-appimage": {
-      "nom": "KZip-0.1.0-linux-x64.AppImage",
-      "octets": 86452728,
-      "sha256": "9543460e4975a800cfe138b5b8985a2e49cfcf625aeac9205b690ae58d540c03"
+      "nom": "KZip-0.1.1-linux-x64.AppImage",
+      "octets": 86473208,
+      "sha256": "e019efe172c1ef6e0c5160644bfc3863589595f7a6f865063729410d4ebffb38"
     },
     "linux-deb": {
-      "nom": "KZip-0.1.0-linux-x64.deb",
-      "octets": 8711572,
-      "sha256": "7f84236664ee9573e4b1eb3c634631a9f8f13d7d9c642653a48c1a3797f6ebd7"
+      "nom": "KZip-0.1.1-linux-x64.deb",
+      "octets": 8725568,
+      "sha256": "5bcb560521745a02e04e9840afd37b58d3690d6229a2bcf246f379bdb0522a71"
     },
     "linux-rpm": {
-      "nom": "KZip-0.1.0-linux-x64.rpm",
-      "octets": 8711960,
-      "sha256": "b58eb478da4906848bd9ba588d1f0a7bda5180cd0e214d2fba4cc11485abffbc"
+      "nom": "KZip-0.1.1-linux-x64.rpm",
+      "octets": 8728961,
+      "sha256": "fedbfe027846173ad5a40c01eb259df9415c3c6bbaa426b3dd6c12961af55bbc"
     },
     "android": {
-      "nom": "KZip-0.1.0-android.apk",
-      "octets": 4201667,
-      "sha256": "46dfcc82e0780677fdae5de78b32e9839cf3cda2e3da5a9dba820ad75d74f196"
+      "nom": "KZip-0.1.1-android.apk",
+      "octets": 4208203,
+      "sha256": "afa60131032cb064f772cd9ef66673df2ce20d9a77f14116193c914725a94828"
     }
   }
 }

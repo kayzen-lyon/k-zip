@@ -1,6 +1,6 @@
 # Bibliothèques tierces
 
-K. Zip 0.1.0 est sous licence MIT et utilise les bibliothèques ci-dessous, chacune sous sa propre licence. Textes complets : [LICENSES/bibliotheques.txt](LICENSES/bibliotheques.txt), aussi accessibles depuis « À propos ». Fichier produit par `scripts/licences.mjs`.
+K. Zip 0.1.1 est sous licence MIT et utilise les bibliothèques ci-dessous, chacune sous sa propre licence. Textes complets : [LICENSES/bibliotheques.txt](LICENSES/bibliotheques.txt), aussi accessibles depuis « À propos ». Fichier produit par `scripts/licences.mjs`.
 
 ## Rust (516)
 

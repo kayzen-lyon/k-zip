@@ -2,10 +2,10 @@
  "spdxVersion": "SPDX-2.3",
  "dataLicense": "CC0-1.0",
  "SPDXID": "SPDXRef-DOCUMENT",
- "name": "kzip-0.1.0",
- "documentNamespace": "https://zip.kayzen-lyon.com/sbom/0.1.0",
+ "name": "kzip-0.1.1",
+ "documentNamespace": "https://zip.kayzen-lyon.com/sbom/0.1.1",
  "creationInfo": {
-  "created": "2026-12-29T19:37:04Z",
+  "created": "2026-12-30T08:01:34Z",
   "creators": [
    "Organization: KAYZEN",
    "Tool: scripts/licences.mjs"
@@ -15,7 +15,7 @@
   {
    "SPDXID": "SPDXRef-kzip",
    "name": "K. Zip",
-   "versionInfo": "0.1.0",
+   "versionInfo": "0.1.1",
    "downloadLocation": "https://github.com/kayzen-lyon/k-zip",
    "filesAnalyzed": false,
    "licenseConcluded": "MIT",

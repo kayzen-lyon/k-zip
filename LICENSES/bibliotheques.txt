@@ -1,4 +1,4 @@
-Licences des bibliothèques livrées avec K. Zip 0.1.0.
+Licences des bibliothèques livrées avec K. Zip 0.1.1.
 
 Sans fichier de licence dans leur paquet ; la licence déclarée s'applique :
   alloc-stdlib 0.3.0 : BSD-3-Clause (https://github.com/dropbox/rust-alloc-no-stdlib)
