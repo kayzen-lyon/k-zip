@@ -135,3 +135,61 @@ fn ecrit_sans_controle_est_compte() {
     };
     assert_eq!((count(fake(), "un"), count(vec![Box::new(Mute)], "deux")), (0, 1));
 }
+
+/// Rien n'a été lu : rien ne permet de dire « sain ».
+#[test]
+fn archive_sans_fichier_n_est_jamais_saine() {
+    let out = MemoryOutput::default();
+    let mut w = writer(Box::new(out.clone()), &WriteOptions::default()).unwrap();
+    w.directory(&Meta { path: "vide".into(), ..Meta::default() }).unwrap();
+    w.finish().unwrap();
+    assert_eq!(run(out.into_bytes(), fake(), None).verdict, Verdict::Unavailable);
+}
+
+/// Un ZIP piégé suivi d'un ZIP anodin : seul le second est lu, le premier reste caché devant.
+#[test]
+fn archive_cachee_devant_une_autre() {
+    let mut data = zip(&[("mal.exe", b"un VIRUS")], None);
+    data.extend(zip(&[("a.txt", b"rien")], None));
+    let report = run(data, fake(), None);
+    assert!(report.findings.iter().any(|f| f.code == FindingCode::PrefixData));
+    assert_ne!(report.verdict, Verdict::Clean);
+}
+
+/// Un contrôle trop long est inachevé. Ce n'est pas une bombe.
+#[test]
+fn trop_lent_n_est_pas_dangereux() {
+    struct Slow;
+    impl Scanner for Slow {
+        fn info(&self) -> ScannerInfo {
+            ScannerInfo { id: "lent".into(), name: "Lent".into() }
+        }
+        fn scan(&self, _: &str, _: &[u8]) -> Outcome {
+            std::thread::sleep(std::time::Duration::from_millis(1100));
+            Outcome::NothingFound
+        }
+    }
+    let archive = Archive::open(Source::from_bytes("a.zip", zip(&[("a", b"a"), ("b", b"b")], None))).unwrap();
+    let scanners: Vec<Box<dyn Scanner>> = vec![Box::new(Slow)];
+    let limits = Limits { max_seconds: 1, ..Limits::strict() };
+    let options = Options { password: None, limits, scanners: &scanners };
+    assert_eq!(analyze(&archive, &options, &Control::default()).verdict, Verdict::Unavailable);
+}
+
+/// Un rapport borné garde la menace en tête et dit ce qu'il a retiré.
+#[test]
+fn rapport_borne() {
+    let long = "n".repeat(900) + ".exe";
+    let files: Vec<(String, &[u8])> = (0..40)
+        .map(|i| (format!("{i}/{long}"), &b"MZ"[..]))
+        .chain([("z.txt".to_owned(), &b"un VIRUS"[..])])
+        .collect();
+    let refs: Vec<(&str, &[u8])> = files.iter().map(|(p, d)| (p.as_str(), *d)).collect();
+    let full = run(zip(&refs, None), fake(), None);
+    let total = full.findings.len();
+    let capped = full.capped(5);
+    assert_eq!(capped.verdict, Verdict::Malicious);
+    assert_eq!(capped.findings[0].code, FindingCode::Malware);
+    assert_eq!((capped.findings.len(), capped.omitted_findings), (5, total as u64 - 5));
+    assert!(capped.findings.iter().flat_map(|f| &f.path).all(|p| p.chars().count() <= 301));
+}

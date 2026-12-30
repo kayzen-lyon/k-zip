@@ -60,4 +60,8 @@ impl Jobs {
     pub fn cancel(&self, id: &str) -> bool {
         self.lock().get(id).map(|j| j.cancel.cancel()).is_some()
     }
+
+    pub fn cancel_all(&self) {
+        self.lock().values().for_each(|j| j.cancel.cancel());
+    }
 }

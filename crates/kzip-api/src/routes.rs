@@ -18,6 +18,9 @@ use tempfile::TempDir;
 use tokio::io::AsyncWriteExt;
 use tokio::sync::OwnedSemaphorePermit;
 
+pub(crate) const TEMP_PREFIX: &str = "kzip-api-";
+/// Constats rendus au plus : une archive de 50 000 scripts ne doit pas noyer la réponse.
+const MAX_FINDINGS: usize = 500;
 const PASSWORD_HEADER: &str = "x-kzip-password";
 
 pub struct ApiError {
@@ -76,7 +79,7 @@ pub struct Upload {
 
 /// Enregistre le corps dans un dossier temporaire privé, sans dépasser le plafond.
 async fn receive(app: &App, upload: &Upload, body: Body) -> Result<(TempDir, PathBuf), ApiError> {
-    let folder = tempfile::Builder::new().prefix("kzip-api-").tempdir().map_err(ApiError::internal)?;
+    let folder = tempfile::Builder::new().prefix(TEMP_PREFIX).tempdir().map_err(ApiError::internal)?;
     let raw = upload.name.as_deref().unwrap_or("archive");
     let name = paths::clean(raw, true).components.pop().unwrap_or_else(|| "archive".into());
     let path = folder.path().join(name);
@@ -169,7 +172,7 @@ pub async fn scan(
         })
         .await;
         let state = match outcome {
-            Ok(Ok(report)) => JobState::Done { report: Box::new(report) },
+            Ok(Ok(report)) => JobState::Done { report: Box::new(report.capped(MAX_FINDINGS)) },
             Ok(Err(Error::Cancelled)) => JobState::Cancelled,
             Ok(Err(error)) => JobState::Failed { error: error.to_string() },
             Err(error) => JobState::Failed { error: error.message },

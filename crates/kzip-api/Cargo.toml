@@ -19,7 +19,7 @@ serde = { workspace = true }
 serde_json = { workspace = true }
 tempfile = { workspace = true }
 axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio"] }
-tokio = { version = "1", features = ["rt-multi-thread", "net", "fs", "io-util", "sync", "signal", "macros"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "fs", "io-util", "sync", "signal", "macros", "time"] }
 futures-util = { version = "0.3", default-features = false }
 getrandom = "0.4"
 

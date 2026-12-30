@@ -56,6 +56,8 @@ export interface ScanReport {
   scanners: { id: string; name: string }[]
   scanned: number
   notScanned: number
+  /** Constats absents de la liste, trop longue. Le verdict en tient compte. */
+  omittedFindings: number
   error: string | null
 }
 

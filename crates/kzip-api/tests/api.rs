@@ -115,3 +115,45 @@ async fn extraction_bornee_a_la_racine() {
     let closed = self::app(None);
     assert_eq!(send(&closed, call("a.zip", "x")).await.0, StatusCode::FORBIDDEN);
 }
+
+/// Fermer le service en pleine analyse ne laisse pas l'archive reçue sur le disque.
+#[test]
+fn fermer_efface_l_archive_recue() {
+    use std::io::{Read, Write};
+    use std::sync::mpsc::{Sender, channel};
+
+    struct Slow(std::sync::Mutex<Sender<std::path::PathBuf>>);
+    impl kzip_security::Scanner for Slow {
+        fn info(&self) -> kzip_security::ScannerInfo {
+            kzip_security::ScannerInfo { id: "lent".into(), name: "Lent".into() }
+        }
+        fn scan(&self, _: &str, _: &[u8]) -> kzip_security::Outcome {
+            let copy = std::fs::read_dir(std::env::temp_dir())
+                .unwrap()
+                .flatten()
+                .map(|e| e.path().join("copie-a-effacer.zip"))
+                .find(|p| p.is_file());
+            self.0.lock().unwrap().send(copy.unwrap()).unwrap();
+            std::thread::sleep(std::time::Duration::from_millis(500));
+            kzip_security::Outcome::NothingFound
+        }
+    }
+    let (sender, seen) = channel();
+    let config = Config { scanners: vec![Box::new(Slow(sender.into()))], ..Config::new(TOKEN.into()) };
+    let service = kzip_api::start(config, 0).unwrap();
+    let body = zip("a.txt");
+    let mut stream = std::net::TcpStream::connect(service.address).unwrap();
+    write!(
+        stream,
+        "POST /api/v1/security/scan?name=copie-a-effacer.zip HTTP/1.1\r\nHost: {}\r\nAuthorization: Bearer {TOKEN}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+        service.address,
+        body.len()
+    )
+    .unwrap();
+    stream.write_all(&body).unwrap();
+    stream.read_to_end(&mut Vec::new()).unwrap();
+    let copy = seen.recv_timeout(std::time::Duration::from_secs(20)).unwrap();
+    assert!(copy.is_file());
+    service.close();
+    assert!(!copy.exists(), "{}", copy.display());
+}

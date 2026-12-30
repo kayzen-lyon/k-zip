@@ -16,8 +16,9 @@ pub fn run(mut input: impl BufRead, mut output: impl Write) -> io::Result<()> {
     let service = kzip_api::start(kzip_api::Config::new(token.trim().to_owned()), 0)?;
     writeln!(output, "http://{}/api/v1", service.address)?;
     output.flush()?;
-    io::copy(&mut input, &mut io::sink())?;
-    Ok(())
+    let waited = io::copy(&mut input, &mut io::sink());
+    service.close();
+    waited.map(drop)
 }
 
 #[cfg(test)]

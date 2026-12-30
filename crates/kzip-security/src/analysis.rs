@@ -2,7 +2,7 @@ use crate::content;
 use crate::scanner::{Outcome, Scanner, ScannerInfo, Verdict};
 use kzip_core::formats::{Flow, Sink};
 use kzip_core::inspect::{self, Finding, FindingCode, Severity, Summary};
-use kzip_core::{Archive, Control, Entry, Error, Guard, Limits, Phase, Progress, Result, Source};
+use kzip_core::{Archive, Control, Entry, Error, Guard, LimitKind, Limits, Phase, Progress, Result, Source};
 use serde::Serialize;
 use std::io::Read;
 
@@ -28,7 +28,30 @@ pub struct Report {
     pub scanned: u64,
     /// Fichiers qu'aucun antivirus n'a pu contrôler.
     pub not_scanned: u64,
+    /// Constats retirés de la liste par `capped`. Le verdict, lui, tient compte de tous.
+    pub omitted_findings: u64,
     pub error: Option<String>,
+}
+
+/// Longueur gardée d'un chemin ou d'un détail dans un rapport borné.
+const MAX_TEXT: usize = 300;
+
+impl Report {
+    /// Rapport de taille bornée, pour un échange entre logiciels. Les constats sont déjà triés :
+    /// les plus graves restent, et le nombre de ceux qui manquent est dit.
+    pub fn capped(mut self, max: usize) -> Self {
+        self.omitted_findings += self.findings.len().saturating_sub(max) as u64;
+        self.findings.truncate(max);
+        for finding in &mut self.findings {
+            for text in [&mut finding.path, &mut finding.detail].into_iter().flatten() {
+                if let Some((end, _)) = text.char_indices().nth(MAX_TEXT) {
+                    text.truncate(end);
+                    text.push('…');
+                }
+            }
+        }
+        self
+    }
 }
 
 struct State<'a> {
@@ -70,6 +93,8 @@ impl State<'_> {
         let password = self.options.password.as_deref();
         let listing = Guard::new(self.options.limits.clone(), self.control.clone(), archive.source().len());
         let found = inspect::inspect(archive, password, &listing)?;
+        // Ce qui précède l'archive n'est lu par personne. Imbriquée, elle a déjà été lue en entier.
+        self.incomplete |= depth == 0 && found.findings.iter().any(|f| f.code == FindingCode::PrefixData);
         self.findings.extend(found.findings.into_iter().map(|f| {
             let path = f.path.map(|p| format!("{prefix}{p}"));
             Finding { path, ..f }
@@ -137,6 +162,12 @@ impl State<'_> {
                 self.encrypted = true;
                 (None, None)
             }
+            Err(error @ Error::Limit { kind: LimitKind::Duration, .. }) => {
+                // Trop long n'est pas dangereux : l'analyse est seulement inachevée.
+                self.findings.push(Finding::new(FindingCode::Unreadable, Severity::Info).with(error.to_string()));
+                self.incomplete = true;
+                (None, None)
+            }
             Err(error @ Error::Limit { .. }) => {
                 // Une archive qui dépasse les plafonds est en soi un signal.
                 self.findings.push(Finding::new(FindingCode::HighRatio, Severity::Danger).with(error.to_string()));
@@ -144,7 +175,7 @@ impl State<'_> {
             }
             Err(error) => (None, Some(error.to_string())),
         };
-        self.findings.sort_by_key(|f| std::cmp::Reverse(f.severity));
+        self.findings.sort_by_key(|f| std::cmp::Reverse((f.code == FindingCode::Malware, f.severity)));
         let verdict = self.verdict(error.is_some());
         Report {
             verdict,
@@ -154,6 +185,7 @@ impl State<'_> {
             findings: self.findings,
             scanned: self.scanned,
             not_scanned: self.not_scanned,
+            omitted_findings: 0,
             error,
         }
     }
@@ -168,7 +200,7 @@ impl State<'_> {
             Verdict::Error
         } else if self.encrypted {
             Verdict::Encrypted
-        } else if self.unavailable || self.incomplete || self.not_scanned > 0 {
+        } else if self.unavailable || self.incomplete || self.not_scanned > 0 || self.scanned == 0 {
             Verdict::Unavailable
         } else {
             Verdict::Clean
