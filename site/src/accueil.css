@@ -44,3 +44,6 @@
 .code-bloc { margin: 1rem 0; padding: 1.1rem 1.3rem; border-radius: var(--radius); background: var(--navy-deep); color: #dfe6ef; overflow-x: auto; font: 0.88rem/1.7 ui-monospace, Consolas, monospace; }
 .article .code-bloc code { padding: 0; border: 0; background: none; color: inherit; font-size: inherit; }
 .article .breadcrumb ol, .article .toc { padding-left: 0; }
+
+/* Slogan, sous le H1 qui dit ce que fait le logiciel. */
+.hero .slogan { margin: -0.4rem 0 0.9rem; font-family: var(--display); font-size: 1.3rem; font-weight: 600; line-height: 1.35; color: var(--heading); }
