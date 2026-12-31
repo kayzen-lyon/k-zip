@@ -8,7 +8,6 @@ import './accueil.css'
 import './essai.css'
 import { initA11y, initMega, initProgress, initSmartHeader } from './gabarit.ts'
 import { initActiveSection, initBackToTop, initCurrentPage, initHeaderScroll, initMobileMenu } from './nav.ts'
-import { initWall } from './mur.ts'
 import { initScrollableRegions } from './tables.ts'
 import { initDownloads } from './telecharger.ts'
 
@@ -37,8 +36,14 @@ initCurrentPage()
 initActiveSection()
 initBackToTop()
 initScrollableRegions()
-initWall()
 initDownloads()
+
+// La valise se prépare une fois la page affichée ; en cas d'échec, l'image fixe reste en place.
+const valise = document.querySelector<HTMLElement>('[data-valise]')
+if (valise) {
+  const prepare = () => void import('./valise/index.ts').then((m) => m.initValise(valise)).catch(() => undefined)
+  addEventListener('load', () => ('requestIdleCallback' in window ? requestIdleCallback(prepare, { timeout: 2000 }) : setTimeout(prepare, 300)))
+}
 
 const demo = document.querySelector<HTMLElement>('[data-essai]')
 if (demo) void import('./essai.ts').then((m) => m.initEssai(demo))

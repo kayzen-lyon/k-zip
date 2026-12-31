@@ -1,19 +1,22 @@
 <!--page {"title": "Ouvrir ZIP, 7z et RAR gratuitement avec K. Zip", "description": "Téléchargez K. Zip gratuitement pour Windows, Mac, Linux ou Android : ouvrez, créez et vérifiez vos archives ZIP, 7z et RAR. Sans pub ni compte.", "path": "/"}-->
 <main id="contenu">
-  <section class="hero mur-hero" aria-labelledby="hero-titre">
-    <div class="mur" aria-hidden="true">
-      <div class="mur-scene" data-mur></div>
-      <div class="constat">
-        <p class="constat-fichier"><svg width="20" height="20" aria-hidden="true"><use href="#i-file" /></svg>facture-urgente.zip</p>
-        <p class="constat-verdict"><svg width="30" height="30" aria-hidden="true"><use href="#i-alert" /></svg><span><strong>Suspect</strong>Lisez le détail avant d'extraire.</span></p>
-        <ul>
-          <li><b>Danger</b><span>Double extension trompeuse<code>facture.pdf.exe</code></span></li>
-          <li><b>Danger</b><span>Chemin qui sort du dossier<code>../../demarrage/lance.bat</code></span></li>
-        </ul>
+  <section class="hero valise-hero" aria-labelledby="hero-titre">
+    <div class="valise" data-valise>
+      <p class="sr-only">Illustration : des photos, des tableaux, des documents et des dossiers remplissent une valise, qui se ferme et se tasse. À côté, l'archive facture-urgente.zip est signalée suspecte : double extension trompeuse (facture.pdf.exe) et chemin qui sort du dossier.</p>
+      <div class="valise-scene" aria-hidden="true"><canvas data-valise-toile></canvas></div>
+      <div class="valise-pied">
+        <div class="valise-legende" aria-hidden="true">
+          <span class="valise-exemple">Exemple</span>
+          <p><strong data-valise-titre>facture-urgente.zip&nbsp;: suspect</strong><span data-valise-detail>Double extension trompeuse, chemin qui sort du dossier. Lisez le détail avant d'extraire.</span></p>
+        </div>
+        <div class="valise-commandes">
+          <input class="valise-fermeture" data-valise-fermeture type="range" min="0" max="100" step="any" value="100" aria-label="Ouvrir ou fermer la valise" hidden />
+          <button class="valise-pause" data-valise-pause type="button" aria-label="Mettre l'animation en pause" aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" /></svg></button>
+        </div>
       </div>
     </div>
     <div class="container">
-      <div class="mur-copy">
+      <div class="valise-copy">
         <a class="announce" href="#telecharger"><span class="announce-tag">Nouveau</span>Version {{version}} pour Windows, Mac, Linux et Android <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow" /></svg></a>
         <h1 id="hero-titre">Compressez et décompressez vos fichiers ZIP. <span class="accent">Gratuit.</span></h1>
         <p class="slogan">Ouvre aussi vos 7z et RAR, sans publicité.</p>

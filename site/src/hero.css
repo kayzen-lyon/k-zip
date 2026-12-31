@@ -1,32 +1,34 @@
-/* Premier écran, d'après Sésame : texte et téléchargement à gauche, mur de captures à droite, coupé en biais. */
-.mur-hero { position: relative; overflow: hidden; display: grid; align-items: center; min-height: min(calc(100svh - 112px), 50rem); padding-block: clamp(2rem, 4vw, 3.5rem); }
-.mur-hero .container { display: block; position: relative; }
-.mur-copy { max-width: min(38rem, 47%); }
-.mur-copy h1 { font-size: clamp(2.25rem, 1.3rem + 2.9vw, 3.75rem); margin-top: 1.25rem; text-wrap: balance; }
-.mur-copy .lead { margin-top: 1.1rem; }
-.mur-copy .hero-ctas { margin: 1.75rem 0 1.1rem; }
+/* Premier écran : texte et téléchargement à gauche, la valise à droite. */
+.valise-hero { position: relative; overflow: hidden; display: grid; align-items: center; min-height: min(calc(100svh - 112px), 50rem); padding-block: clamp(2rem, 4vw, 3.5rem); }
+.valise-hero .container { display: block; position: relative; }
+.valise-copy { max-width: min(38rem, 47%); }
+.valise-copy h1 { font-size: clamp(2.25rem, 1.3rem + 2.9vw, 3.75rem); margin-top: 1.25rem; text-wrap: balance; }
+.valise-copy .lead { margin-top: 1.1rem; }
+.valise-copy .hero-ctas { margin: 1.75rem 0 1.1rem; }
 
-.mur { position: absolute; inset: 0 0 0 50%; clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); background: var(--navy-deep); overflow: hidden; }
-.mur-scene { position: absolute; left: 50%; top: 50%; width: 2100px; height: 2100px; translate: -50% -50%; }
-.mur-grille { display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; width: 100%; height: 100%; transform: rotateX(55deg) rotateZ(-45deg); }
-.mur-colonne { display: flex; flex-direction: column; gap: 26px; animation: mur-derive 16s ease-in-out infinite alternate; will-change: transform; }
-.mur-colonne:nth-child(even) { animation-duration: 21s; animation-direction: alternate-reverse; }
-.mur-colonne img { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 14px; }
-@keyframes mur-derive { from { transform: translateY(-70px); } to { transform: translateY(140px); } }
-
-/* Le résultat d'analyse, tel que l'application l'affiche pour l'archive d'essai. */
-.constat { position: absolute; right: clamp(1.5rem, 4vw, 4.5rem); bottom: clamp(1.5rem, 5vh, 3.5rem); width: min(25rem, 66%); padding: 1.25rem; border-radius: 1.25rem; background: #fff; color: #1f2937; box-shadow: 0 30px 70px -12px rgb(6 14 28 / 0.7); }
-.constat p { margin: 0; }
-.constat-fichier { display: flex; align-items: center; gap: 0.5rem; font: 600 0.95rem/1.3 var(--display); color: #1f3b61; }
-.constat-verdict { display: flex; align-items: center; gap: 0.85rem; margin-top: 0.85rem !important; padding: 0.85rem 1rem; border-radius: 0.9rem; background: #fbf3ea; color: #a54c09; }
-.constat-verdict svg { flex: none; }
-.constat-verdict span { font-size: 0.9rem; line-height: 1.4; color: #1f2937; }
-.constat-verdict strong { display: block; font: 800 1.45rem/1.15 var(--display); color: #a54c09; }
-.constat ul { list-style: none; margin: 0.4rem 0 0; padding: 0; }
-.constat li { display: flex; gap: 0.9rem; padding: 0.7rem 0.2rem; font-size: 0.92rem; font-weight: 600; line-height: 1.4; }
-.constat li + li { border-top: 1px solid #e0e5eb; }
-.constat li b { flex: none; font: 700 0.85rem/1.5 var(--display); color: #b81e1e; }
-.constat code { display: block; font: 500 0.82rem/1.5 ui-monospace, Consolas, monospace; color: #586474; }
+/* La valise : l'image fixe a le cadrage du film, qui la remplace une fois prêt. */
+.valise { position: absolute; inset: 0 0 0 49.5%; display: flex; flex-direction: column; }
+.valise-scene { flex: 1; min-height: 0; position: relative; background: url('/valise-claire.webp') center / contain no-repeat; }
+:root[data-theme='dark'] .valise-scene { background-image: url('/valise-sombre.webp'); }
+.valise-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.valise-prete .valise-scene { background-image: none !important; }
+.valise-prete canvas { opacity: 1; }
+.valise-pied { width: min(33rem, 100% - 3rem); min-height: 9.4rem; margin: 0 auto; padding-bottom: 1.1rem; }
+.valise-legende { display: flex; align-items: flex-start; gap: 0.8rem; min-height: 4.6rem; }
+.valise-legende p { margin: 0; font-size: 0.95rem; line-height: 1.45; color: var(--muted); }
+.valise-legende strong { display: block; font: 700 1.15rem/1.35 var(--display); color: var(--heading); }
+.valise-exemple { flex: none; margin-top: 0.1rem; padding: 0.2rem 0.6rem; border: 1px solid var(--border); border-radius: 999px; font: 600 0.82rem/1.3 var(--display); color: var(--muted); }
+.valise-commandes { display: flex; align-items: center; gap: 0.9rem; min-height: 44px; }
+.valise-pause { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 50%; background: var(--card); color: var(--heading); cursor: pointer; }
+.valise-pause[hidden] { display: none; }
+/* La réglette est une fermeture éclair : dents serrées derrière le curseur. */
+.valise-fermeture { --dents: repeating-linear-gradient(90deg, #a9782f 0 4px, transparent 4px 8px); flex: 1; min-width: 0; height: 44px; margin: 0; appearance: none; background: none; cursor: grab; }
+.valise-fermeture[hidden] { display: none; }
+.valise-fermeture:active { cursor: grabbing; }
+.valise-fermeture::-webkit-slider-runnable-track { height: 14px; border-radius: 4px; background: var(--dents) center / 100% 8px no-repeat, var(--navy); }
+.valise-fermeture::-moz-range-track { height: 14px; border-radius: 4px; background: var(--dents) center / 100% 8px no-repeat, var(--navy); }
+.valise-fermeture::-webkit-slider-thumb { appearance: none; width: 40px; height: 26px; margin-top: -6px; border: 1px solid #7d5519; border-radius: 13px 8px 8px 13px; background: linear-gradient(#ffe3a6, #d39a3f 45%, #a8742a); box-shadow: 0 2px 6px rgb(6 14 28 / 0.35); }
+.valise-fermeture::-moz-range-thumb { width: 38px; height: 24px; border: 1px solid #7d5519; border-radius: 13px 8px 8px 13px; background: linear-gradient(#ffe3a6, #d39a3f 45%, #a8742a); box-shadow: 0 2px 6px rgb(6 14 28 / 0.35); }
 
 /* Le quai : le bouton de téléchargement, son poids, et les autres appareils. */
 .btn-grand { min-height: 64px; padding: 0.7rem 1.7rem; font-size: 1.08rem; }
@@ -57,15 +59,15 @@
 }
 @media (max-width: 380px) { .header [data-theme-toggle] { display: none; } }
 
-@media (max-width: 900px) {
-  .mur-hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding-block: 1.5rem 0; }
-  .mur-copy { max-width: none; }
-  .mur { order: 2; position: relative; inset: auto; height: 26rem; margin-top: 1.75rem; clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%); }
-  .mur-scene { width: 1500px; height: 1500px; }
-  .constat { right: 50%; translate: 50% 0; bottom: 1.5rem; width: min(24rem, 100% - 2.5rem); }
+@media (max-width: 960px) {
+  .valise-hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding-block: 1.5rem 0; }
+  .valise-copy { max-width: none; }
+  .valise { order: 2; position: relative; inset: auto; margin-top: 1rem; }
+  .valise-scene { flex: none; height: min(98vw, 34rem); mask-image: linear-gradient(transparent, #000 9%); }
+  .valise-pied { width: min(33rem, 100% - 2.5rem); }
 }
 @media (max-width: 560px) {
-  .mur-copy .hero-ctas { margin-top: 1.4rem; gap: 0.7rem; }
+  .valise-copy .hero-ctas { margin-top: 1.4rem; gap: 0.7rem; }
   .btn-grand { width: 100%; }
   .btn-grand.btn-outline { min-height: 52px; }
   .systemes { justify-content: space-between; margin-inline: -0.5rem; flex-wrap: nowrap; }
