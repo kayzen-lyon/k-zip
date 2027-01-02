@@ -19,6 +19,8 @@ export interface OpenArchive {
 
 export interface Session {
   route: Route
+  /** Menu « Plus » du téléphone. */
+  menu: boolean
   archive: OpenArchive | null
   loading: boolean
   asking: 'first' | 'wrong' | null
@@ -28,11 +30,20 @@ export interface Session {
 }
 
 export const session = createStore<Session>({
-  route: 'home', archive: null, loading: false, asking: null, error: null, selection: new Set(), inputs: [],
+  route: 'home', menu: false, archive: null, loading: false, asking: null, error: null, selection: new Set(), inputs: [],
 })
 
 export function go(route: Route): void {
-  session.set({ route, error: null })
+  session.set({ route, menu: false, error: null })
+}
+
+/** Touche Retour : ferme le menu, puis revient à l'accueil. Faux s'il n'y a rien à fermer. */
+export function goBack(): boolean {
+  const { route, menu } = session.get()
+  if (menu) session.set({ menu: false })
+  else if (route !== 'home') go('home')
+  else return false
+  return true
 }
 
 const needsPassword = (code: string) => code === 'password_required' || code === 'bad_password'

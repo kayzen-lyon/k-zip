@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 0.1.2 (2 janvier 2027)
+
+Application Android :
+
+- Gros fichiers : l'enregistrement se fait par morceaux, sans épuiser la mémoire. Un fichier ou un dossier incomplet est effacé, avec un message clair.
+- Fermer la feuille de partage ne fait plus croire à un échec.
+- La touche Retour ferme le menu, revient à l'accueil, puis réduit l'application sans perdre l'archive ouverte.
+- Boutons plus grands, plus d'effet de survol bloqué après un appui, affichage hors des barres du téléphone.
+
 ## 0.1.1 (30 décembre 2026)
 - L'application installée peut servir un autre logiciel sans ouvrir de fenêtre (`--service`). Premier usage : Em@il contrôle les archives reçues par email.
 - Une archive vide, ou précédée de données que personne n'a lues, n'est plus annoncée « saine » : l'analyse est « indisponible ».

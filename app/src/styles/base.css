@@ -28,6 +28,15 @@
 *::before,
 *::after { box-sizing: border-box; }
 
+html {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+button, .button, select, label { touch-action: manipulation; }
+button, .button, summary { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
 body {
   margin: 0;
   background: #fff;
@@ -59,16 +68,14 @@ button { cursor: pointer; }
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 44px; padding: 9px 20px; border: 1px solid var(--line-strong); border-radius: 999px;
   background: #fff; color: var(--navy); font: 600 0.9375rem/1.2 var(--display); text-decoration: none;
-  transition: background 0.18s, border-color 0.18s, box-shadow 0.18s;
+  transition: background 0.18s, border-color 0.18s, box-shadow 0.18s, transform 0.12s;
 }
-.button:hover { background: var(--navy-soft); border-color: var(--navy); }
+.button:active:not(:disabled) { background: var(--navy-soft); transform: scale(0.98); }
 .button.primary { border-color: var(--action); background: var(--action); color: #fff; box-shadow: var(--e2); }
-.button.primary:hover { background: var(--action-dark); border-color: var(--action-dark); }
+.button.primary:active:not(:disabled) { background: var(--action-dark); }
 .button.quiet { border-color: transparent; background: none; padding-inline: 12px; }
-.button.quiet:hover { background: var(--navy-soft); }
 .button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 .icon-button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--muted); }
-.icon-button:hover { background: var(--navy-soft); color: var(--navy); }
 
 .field { display: grid; gap: 6px; }
 .field-label, legend { padding: 0; color: var(--navy); font: 600 0.9375rem/1.3 var(--display); }
@@ -98,6 +105,14 @@ dialog::backdrop { background: #132944b3; }
 dialog h2 { margin-bottom: 12px; overflow-wrap: anywhere; }
 dialog form { display: grid; gap: 14px; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+/* Survol : seulement avec une souris. Au doigt, il resterait collé après l’appui. */
+@media (hover: hover) and (pointer: fine) {
+  .button:hover { background: var(--navy-soft); border-color: var(--navy); }
+  .button.primary:hover { background: var(--action-dark); border-color: var(--action-dark); }
+  .button.quiet:hover { background: var(--navy-soft); }
+  .icon-button:hover { background: var(--navy-soft); color: var(--navy); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

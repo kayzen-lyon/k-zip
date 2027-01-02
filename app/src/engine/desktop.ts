@@ -75,6 +75,7 @@ export const desktop: Backend = {
     })
     return () => void stop.then((off) => off())
   },
+  onBack: null,
   onLaunch(handler) {
     const take = async () => {
       const launches = await call<{ action: Launch['action']; paths: string[] }[]>('launches')

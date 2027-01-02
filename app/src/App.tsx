@@ -12,7 +12,7 @@ import { JobProgress, Jobs } from './screens/Jobs.tsx'
 import { Security } from './screens/Security.tsx'
 import { Settings } from './screens/Settings.tsx'
 import { notice, running } from './state/jobs.ts'
-import { ROUTES, type Route, answerPassword, go, receive, refusePassword, session } from './state/session.ts'
+import { ROUTES, type Route, answerPassword, go, goBack, receive, refusePassword, session } from './state/session.ts'
 import { useSettings } from './state/settings.ts'
 import { Icon } from './ui/Icon.tsx'
 import { Button, Dialog, PasswordInput, Say } from './ui/parts.tsx'
@@ -50,7 +50,7 @@ function PasswordDialog({ backend }: { backend: Backend }) {
         <PasswordInput label={t('password.label')} value={password} onChange={setPassword} autoFocus />
         <div className="dialog-actions">
           <Button onClick={refusePassword}>{t('action.cancel')}</Button>
-          <Button type="submit" look="primary" disabled={password === ''}>{t('action.confirm')}</Button>
+          <Button type="submit" look="primary" disabled={password === ''}>{t('password.submit')}</Button>
         </div>
       </form>
     </Dialog>
@@ -88,22 +88,18 @@ function Notice({ backend }: { backend: Backend }) {
 function Navigation({ route }: { route: Route }) {
   const t = useT()
   const { jobs } = running.use()
-  const [more, setMore] = useState(false)
+  const { menu: more } = session.use()
   const extra = !TABS.includes(route)
-  const move = (to: Route) => {
-    setMore(false)
-    go(to)
-  }
   return (
     <nav className={`side ${more ? 'is-open' : ''}`} aria-label={t('nav.label')}>
-      <button type="button" className="brand" onClick={() => move('home')}>
+      <button type="button" className="brand" onClick={() => go('home')}>
         <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="34" height="34" />
         <span><strong>K. Zip</strong><small>by KAYZEN</small></span>
       </button>
       <ul>
         {ROUTES.map((r) => (
           <li key={r} className={TABS.includes(r) ? 'tab' : 'extra'}>
-            <button type="button" aria-current={r === route ? 'page' : undefined} onClick={() => move(r)}>
+            <button type="button" aria-current={r === route ? 'page' : undefined} onClick={() => go(r)}>
               <Icon name={r} />
               <span>{t(`nav.${r}` satisfies Key)}</span>
               {r === 'jobs' && jobs.length > 0 && <b className="count">{jobs.length}</b>}
@@ -111,7 +107,7 @@ function Navigation({ route }: { route: Route }) {
           </li>
         ))}
         <li className="more">
-          <button type="button" aria-expanded={more} aria-current={extra ? 'page' : undefined} onClick={() => setMore(!more)}>
+          <button type="button" aria-expanded={more} aria-current={extra ? 'page' : undefined} onClick={() => session.set({ menu: !more })}>
             <Icon name="more" /><span>{t('nav.more')}</span>
           </button>
         </li>
@@ -126,6 +122,12 @@ export function App({ backend }: { backend: Backend }) {
   const { route, error } = session.use()
   const [dragging, setDragging] = useState(false)
 
+  useEffect(() => backend.onBack?.(() => {
+    const dialog = document.querySelector('dialog[open]')
+    // Même chemin que la touche Échap : la fenêtre se ferme proprement.
+    dialog?.dispatchEvent(new Event('cancel', { cancelable: true }))
+    return dialog !== null || goBack()
+  }), [backend])
   useEffect(() => backend.onLaunch((launch) => receive(backend, launch)), [backend])
   useEffect(
     () => backend.onDrop({
