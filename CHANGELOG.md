@@ -2,6 +2,8 @@
 
 ## 0.1.2 (2 janvier 2027)
 
+Application Linux : un composant du système de messages D-Bus (zbus 5.19.3) est corrigé, il pouvait bloquer un service (RUSTSEC-2026-0752).
+
 Application Android :
 
 - Gros fichiers : l'enregistrement se fait par morceaux, sans épuiser la mémoire. Un fichier ou un dossier incomplet est effacé, avec un message clair.

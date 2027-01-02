@@ -2570,7 +2570,7 @@ dependencies = [
 
 [[package]]
 name = "kzip-api"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "axum",
  "futures-util",
@@ -2587,7 +2587,7 @@ dependencies = [
 
 [[package]]
 name = "kzip-app"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "kzip-api",
  "kzip-core",
@@ -2603,7 +2603,7 @@ dependencies = [
 
 [[package]]
 name = "kzip-cli"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "clap",
  "ctrlc",
@@ -2618,7 +2618,7 @@ dependencies = [
 
 [[package]]
 name = "kzip-core"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "ar",
  "blake3",
@@ -2656,7 +2656,7 @@ dependencies = [
 
 [[package]]
 name = "kzip-security"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "infer",
  "kzip-core",
@@ -2667,7 +2667,7 @@ dependencies = [
 
 [[package]]
 name = "kzip-wasm"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "js-sys",
  "kzip-core",

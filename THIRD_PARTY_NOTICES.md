@@ -1,6 +1,6 @@
 # Bibliothèques tierces
 
-K. Zip 0.1.1 est sous licence MIT et utilise les bibliothèques ci-dessous, chacune sous sa propre licence. Textes complets : [LICENSES/bibliotheques.txt](LICENSES/bibliotheques.txt), aussi accessibles depuis « À propos ». Fichier produit par `scripts/licences.mjs`.
+K. Zip 0.1.2 est sous licence MIT et utilise les bibliothèques ci-dessous, chacune sous sa propre licence. Textes complets : [LICENSES/bibliotheques.txt](LICENSES/bibliotheques.txt), aussi accessibles depuis « À propos ». Fichier produit par `scripts/licences.mjs`.
 
 ## Rust (516)
 
@@ -500,8 +500,8 @@ K. Zip 0.1.1 est sous licence MIT et utilise les bibliothèques ci-dessous, chac
 | [xattr](https://github.com/Stebalien/xattr) | 1.7.0 | MIT OR Apache-2.0 |
 | [yoke](https://github.com/unicode-org/icu4x) | 0.8.4 | Unicode-3.0 |
 | [yoke-derive](https://github.com/unicode-org/icu4x) | 0.8.4 | Unicode-3.0 |
-| [zbus](https://github.com/z-galaxy/zbus/) | 5.19.2 | MIT |
-| [zbus_macros](https://github.com/z-galaxy/zbus/) | 5.19.2 | MIT |
+| [zbus](https://github.com/z-galaxy/zbus/) | 5.19.3 | MIT |
+| [zbus_macros](https://github.com/z-galaxy/zbus/) | 5.19.3 | MIT |
 | [zbus_names](https://github.com/z-galaxy/zbus/) | 4.3.5 | MIT |
 | [zcheapstr](https://github.com/z-galaxy/zcheapstr/) | 1.4.0 | MIT |
 | [zerocopy](https://github.com/google/zerocopy) | 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT |
@@ -523,10 +523,11 @@ K. Zip 0.1.1 est sous licence MIT et utilise les bibliothèques ci-dessous, chac
 | [zvariant_derive](https://github.com/z-galaxy/zbus/) | 5.15.1 | MIT |
 | [zvariant_utils](https://github.com/z-galaxy/zbus/) | 4.2.1 | MIT |
 
-## Interface et site (13)
+## Interface et site (14)
 
 | Bibliothèque | Version | Licence |
 |---|---|---|
+| [@capacitor/app](https://github.com/ionic-team/capacitor-plugins#readme) | 9.0.3 | MIT |
 | [@capacitor/core](https://capacitorjs.com) | 9.2.1 | MIT |
 | [@capacitor/filesystem](https://github.com/ionic-team/capacitor-filesystem#readme) | 9.0.0 | MIT |
 | [@capacitor/share](https://github.com/ionic-team/capacitor-plugins#readme) | 9.0.3 | MIT |
