@@ -111,6 +111,8 @@ export interface Backend {
   asArchive(input: InputRef): ArchiveRef
   onDrop(handlers: { over: (active: boolean) => void; drop: (items: InputRef[]) => void }): () => void
   onLaunch(handler: (launch: Launch) => void): () => void
+  /** Touche Retour du téléphone. `back` rend faux quand il n'y a plus rien à fermer. */
+  onBack: ((back: () => boolean) => () => void) | null
   inspect(archive: ArchiveRef, password: string | null, limits: Limits): Promise<Inspection>
   preview(archive: ArchiveRef, index: number, password: string | null): Promise<Uint8Array<ArrayBuffer>>
   scan(job: Job, archive: ArchiveRef, password: string | null, limits: Limits): Promise<ScanReport>

@@ -72,11 +72,11 @@ test('crée une archive protégée puis la rouvre', async ({ page }) => {
   await page.getByRole('button', { name: 'Extraire les fichiers' }).click()
   const dialog = page.getByRole('dialog')
   await dialog.getByLabel('Mot de passe').fill('faux')
-  await dialog.getByRole('button', { name: 'Valider' }).click()
+  await dialog.getByRole('button', { name: 'Utiliser ce mot de passe' }).click()
   await expect(dialog.getByRole('alert')).toContainText('refusé')
   await dialog.getByLabel('Mot de passe').fill('correct cheval pile')
   const again = page.waitForEvent('download')
-  await dialog.getByRole('button', { name: 'Valider' }).click()
+  await dialog.getByRole('button', { name: 'Utiliser ce mot de passe' }).click()
   expect((await again).suggestedFilename()).toBe('chantier.zip')
 })
 

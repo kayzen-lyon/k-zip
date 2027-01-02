@@ -28,7 +28,7 @@ export function Home({ backend, dragging }: ScreenProps & { dragging: boolean })
       <div className={`drop ${dragging ? 'is-over' : ''}`}>
         <Strata open={dragging} />
         <div>
-          <p className="drop-title">{t(dragging ? 'home.drop.over' : 'home.drop')}</p>
+          <p className="drop-title">{t(dragging ? 'home.drop.over' : backend.kind === 'mobile' ? 'home.pick' : 'home.drop')}</p>
           <p className="hint">{t('home.drop.hint')}</p>
           <Button look="primary" icon="folder" onClick={() => void openFor('open')}>{t('open.archive')}</Button>
         </div>

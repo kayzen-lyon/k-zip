@@ -107,6 +107,12 @@ export const web: Backend = {
     })
     return () => undefined
   },
+  onBack: mobile
+    ? (back) => {
+        const listening = import('./mobile.ts').then((m) => m.listenBack(back))
+        return () => void listening.then((stop) => stop())
+      }
+    : null,
   inspect: async (archive, password) => (await openArchive(archive)).inspect(password),
   preview: async (archive, index, password) => (await openArchive(archive)).read(index, password),
   scan: (job, archive, password) => track(job, async () => (await openArchive(archive)).scan(password)),
@@ -128,7 +134,10 @@ export const web: Backend = {
       const [only] = files
       if (!only) return { ...result, destination: null }
       if (mobile) {
-        return { ...result, destination: await (await import('./mobile.ts')).saveFolder(stem(archive.name), files) }
+        const { saveFolder } = await import('./mobile.ts')
+        const destination = await saveFolder(stem(archive.name), files, (current, n) =>
+          job.onProgress({ phase: 'extracting', current, doneBytes: n, totalBytes: count, doneFiles: n }))
+        return { ...result, destination }
       }
       if (parent) {
         const folder = await newFolder(parent, stem(archive.name))

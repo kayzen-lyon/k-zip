@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Le partage ne donne accès qu'aux archives enregistrées, pas à tout le téléphone. -->
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
-    <external-path name="my_images" path="." />
-    <cache-path name="my_cache_images" path="." />
+    <external-path name="archives" path="Documents/" />
+    <cache-path name="cache" path="." />
 </paths>

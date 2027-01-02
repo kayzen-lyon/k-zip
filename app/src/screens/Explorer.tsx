@@ -101,7 +101,7 @@ function ExpertTools({ backend, archive }: { backend: Backend; archive: OpenArch
           {FORMATS.map((f) => <option key={f}>{f}</option>)}
         </select>
       </label>
-      <Button onClick={convert}>{t('action.confirm')}</Button>
+      <Button onClick={convert}>{t('explorer.convert.submit')}</Button>
       <Button onClick={() => testArchive(backend, archive)}>{t('action.test')}</Button>
       {backend.desktop && current && (
         <>
