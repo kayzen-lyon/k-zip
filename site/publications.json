@@ -50,9 +50,10 @@
       "sha256": "fedbfe027846173ad5a40c01eb259df9415c3c6bbaa426b3dd6c12961af55bbc"
     },
     "android": {
-      "nom": "KZip-0.1.1-android.apk",
-      "octets": 4208203,
-      "sha256": "afa60131032cb064f772cd9ef66673df2ce20d9a77f14116193c914725a94828"
+      "nom": "KZip-0.1.2-android.apk",
+      "octets": 4214089,
+      "sha256": "e1b11b6ab251e7641ca2743bfa52a0865d343f1a0aa829cdef49dfdd869a15b1",
+      "etiquette": "android-v0.1.2"
     }
   }
 }

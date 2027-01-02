@@ -9,7 +9,8 @@ const SITE = 'https://zip.kayzen-lyon.com'
 const REPO = 'https://github.com/kayzen-lyon/k-zip'
 
 interface Page { title: string; description: string; path: string; noindex?: boolean }
-interface Published { nom: string; octets: number; sha256: string }
+/** `etiquette` : publication GitHub propre à ce fichier, quand il sort à part (Android). */
+interface Published { nom: string; octets: number; sha256: string; etiquette?: string }
 interface Releases { version: string; date: string; certificatAndroid: string; fichiers: Record<string, Published> }
 
 const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
@@ -32,7 +33,7 @@ function download(key: string, label: string): string {
   const { version, fichiers } = releases()
   const file = fichiers[key]
   if (!file) return '<p class="note"><span class="status soon">En préparation</span> Ce fichier n’est pas encore publié. En attendant, <a href="/app/">l’application web</a> fonctionne sur cet appareil.</p>'
-  return `<div class="download-row"><a class="btn btn-navy" href="${REPO}/releases/download/v${version}/${file.nom}"><svg width="18" height="18" aria-hidden="true"><use href="#i-download" /></svg>${escape(label)} <small>(${mega(file.octets)})</small></a></div>
+  return `<div class="download-row"><a class="btn btn-navy" href="${REPO}/releases/download/${file.etiquette ?? `v${version}`}/${file.nom}"><svg width="18" height="18" aria-hidden="true"><use href="#i-download" /></svg>${escape(label)} <small>(${mega(file.octets)})</small></a></div>
 <p class="hash-line">SHA-256 <code class="hash">${file.sha256}</code></p>`
 }
 
@@ -41,7 +42,7 @@ function published(kind: string, key: string): string {
   const { version, fichiers } = releases()
   const file = fichiers[key]
   if (!file) throw new Error(`[gabarit] fichier non publié : ${key}`)
-  return kind === 'lien' ? `${REPO}/releases/download/v${version}/${file.nom}` : mega(file.octets)
+  return kind === 'lien' ? `${REPO}/releases/download/${file.etiquette ?? `v${version}`}/${file.nom}` : mega(file.octets)
 }
 
 /** Les exemples affichés sont des fichiers compilés avec le projet : ils ne peuvent pas se périmer. */
